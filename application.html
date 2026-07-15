@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Detailansicht einer StudienPilot-Bewerbung.">
+  <title>Bewerbung | StudienPilot</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/application-v0.9.4.css">
+</head>
+
+<body class="dashboard-page">
+  <div class="dashboard-layout">
+
+    <aside class="dashboard-sidebar">
+
+      <a href="index.html" class="dashboard-brand">
+
+        <span class="brand-icon">
+          <span>■</span>
+        </span>
+
+        <span class="brand-text">
+          <strong>StudienPilot</strong>
+          <small>TU9 Bewerbungsplaner</small>
+        </span>
+
+      </a>
+
+
+      <nav class="dashboard-navigation">
+
+        <a
+          href="dashboard.html"
+          class="dashboard-nav-item"
+        >
+          <span class="dashboard-nav-icon">⌂</span>
+          <span>Dashboard</span>
+        </a>
+
+        <a
+          href="dashboard.html#applicationsSection"
+          class="dashboard-nav-item active"
+        >
+          <span class="dashboard-nav-icon">▣</span>
+          <span>Bewerbungen</span>
+
+          <span
+            class="navigation-count"
+            id="sidebarApplicationCount"
+          >
+            0
+          </span>
+        </a>
+
+        <a
+          href="universities.html"
+          class="dashboard-nav-item"
+        >
+          <span class="dashboard-nav-icon">⌖</span>
+          <span>Universitäten</span>
+        </a>
+
+        <a
+          href="documents.html"
+          class="dashboard-nav-item"
+        >
+          <span class="dashboard-nav-icon">▤</span>
+          <span>Dokumente</span>
+
+          <span
+            class="navigation-count warning"
+            id="sidebarDocumentCount"
+          >
+            0
+          </span>
+        </a>
+
+        <a
+          href="calendar.html"
+          class="dashboard-nav-item"
+        >
+          <span class="dashboard-nav-icon">◷</span>
+          <span>Fristen</span>
+        </a>
+
+        <a
+          href="compare.html"
+          class="dashboard-nav-item"
+        >
+          <span class="dashboard-nav-icon">⇄</span>
+          <span>Vergleich</span>
+        </a>
+
+        <a
+          href="profile.html"
+          class="dashboard-nav-item"
+        >
+          <span class="dashboard-nav-icon">○</span>
+          <span>Mein Profil</span>
+        </a>
+
+      </nav>
+
+
+      <div class="dashboard-sidebar-bottom">
+
+        <article class="sidebar-profile-card">
+
+          <div class="sidebar-avatar" id="sidebarAvatar">
+            M
+          </div>
+
+          <div class="sidebar-profile-text">
+            <strong id="sidebarUserName">
+              Mein Profil
+            </strong>
+
+            <small id="sidebarProfileStatus">
+              Profil wird geladen
+            </small>
+          </div>
+
+          <a
+            href="profile.html"
+            class="sidebar-profile-arrow"
+            aria-label="Profil öffnen"
+          >
+            →
+          </a>
+
+        </article>
+
+        <p class="dashboard-disclaimer">
+          Unabhängiges Planungsprojekt. Keine offizielle
+          Zulassungsberatung.
+        </p>
+
+      </div>
+
+    </aside>
+
+    <main class="dashboard-main">
+      <header class="dashboard-topbar">
+
+        <div class="dashboard-search">
+
+          <span aria-hidden="true">⌕</span>
+
+          <input
+            type="search"
+            id="applicationDetailSearch"
+            placeholder="In dieser Bewerbung suchen"
+          >
+
+        </div>
+
+        <div class="dashboard-top-actions">
+
+          <button
+            type="button"
+            class="topbar-icon-button"
+            aria-label="Benachrichtigungen"
+          >
+            <span>♢</span>
+            <span class="notification-dot"></span>
+          </button>
+
+          <a
+            href="profile.html"
+            class="topbar-user"
+          >
+            <span class="topbar-avatar" id="topbarAvatar">
+              M
+            </span>
+
+            <span class="topbar-user-text">
+              <strong id="topbarUserName">
+                Profil
+              </strong>
+
+              <small>Bachelorbewerbung</small>
+            </span>
+          </a>
+
+        </div>
+
+      </header>
+
+      <div class="dashboard-content application-detail-content">
+        <a href="dashboard.html#applicationsSection" class="application-back-link">
+          ← Zurück zu meinen Bewerbungen
+        </a>
+
+        <section id="applicationHero" class="application-detail-hero"></section>
+
+        <section class="application-detail-summary-grid">
+          <article class="dashboard-panel application-health-panel">
+            <div class="application-health-circle" id="applicationHealthCircle" style="--progress:0;">
+              <span id="applicationHealthValue">0%</span>
+            </div>
+
+            <div>
+              <span class="panel-eyebrow">Application Health</span>
+              <h2 id="applicationHealthLabel">Wird berechnet</h2>
+              <p id="applicationHealthMessage">
+                Profil, Dokumente und Voraussetzungen werden analysiert.
+              </p>
+            </div>
+          </article>
+
+          <article class="dashboard-stat-card">
+            <div class="stat-card-header">
+              <span class="stat-icon">▤</span>
+              <span class="stat-label">Dokumente</span>
+            </div>
+            <strong id="applicationDocumentProgress">0%</strong>
+            <small id="applicationDocumentText">Noch nicht geprüft</small>
+          </article>
+
+          <article class="dashboard-stat-card">
+            <div class="stat-card-header">
+              <span class="stat-icon">◷</span>
+              <span class="stat-label">Frist</span>
+            </div>
+            <strong id="applicationDeadlineDays">–</strong>
+            <small id="applicationDeadlineText">Noch zu prüfen</small>
+          </article>
+
+          <article class="dashboard-stat-card">
+            <div class="stat-card-header">
+              <span class="stat-icon">!</span>
+              <span class="stat-label">Offene Punkte</span>
+            </div>
+            <strong id="applicationOpenItems">0</strong>
+            <small>Handlungspunkte</small>
+          </article>
+        </section>
+
+        <section class="application-detail-primary-grid">
+          <article class="dashboard-panel application-requirements-panel">
+            <div class="dashboard-panel-header">
+              <div>
+                <span class="panel-eyebrow">Voraussetzungen</span>
+                <h2>Bewerbungs-Check</h2>
+              </div>
+              <span id="requirementCount" class="navigation-count">0</span>
+            </div>
+
+            <div id="applicationRequirementList" class="application-requirement-list"></div>
+          </article>
+
+          <aside class="dashboard-panel application-status-panel">
+            <div class="dashboard-panel-header">
+              <div>
+                <span class="panel-eyebrow">Status</span>
+                <h2>Bewerbung verwalten</h2>
+              </div>
+            </div>
+
+            <label class="application-status-field">
+              <span>Bewerbungsstatus</span>
+              <select id="applicationStatusSelect">
+                <option value="In Vorbereitung">In Vorbereitung</option>
+                <option value="Bereit zur Einreichung">Bereit zur Einreichung</option>
+                <option value="Eingereicht">Eingereicht</option>
+                <option value="Nachreichung">Nachreichung</option>
+                <option value="Zulassung erhalten">Zulassung erhalten</option>
+                <option value="Immatrikulation">Immatrikulation</option>
+                <option value="Abgelehnt">Abgelehnt</option>
+              </select>
+            </label>
+
+            <label class="application-status-field">
+              <span>Zielsemester</span>
+              <select id="applicationSemesterSelect">
+                <option value="Wintersemester 2026/27">Wintersemester 2026/27</option>
+                <option value="Sommersemester 2027">Sommersemester 2027</option>
+              </select>
+            </label>
+
+            <div class="application-status-actions">
+              <button id="saveApplicationChanges" class="button button-primary" type="button">
+                Änderungen speichern
+              </button>
+
+              <button id="deleteApplication" class="application-danger-button" type="button">
+                Bewerbung löschen
+              </button>
+            </div>
+          </aside>
+        </section>
+
+
+        <section class="dashboard-panel application-timeline-panel">
+          <div class="dashboard-panel-header">
+            <div><span class="panel-eyebrow">Bewerbungsprozess</span><h2>Status-Timeline</h2></div>
+          </div>
+          <div id="applicationStatusTimeline" class="application-status-timeline"></div>
+        </section>
+
+        <section class="application-detail-secondary-grid">
+          <article class="dashboard-panel application-documents-panel">
+            <div class="dashboard-panel-header">
+              <div>
+                <span class="panel-eyebrow">Unterlagen</span>
+                <h2>Dokumente</h2>
+              </div>
+              <a href="documents.html" class="panel-text-button">Alle Dokumente →</a>
+            </div>
+
+            <div id="applicationDocumentList" class="application-document-list-detail"></div>
+          </article>
+
+          <article class="dashboard-panel application-tasks-panel">
+            <div class="dashboard-panel-header">
+              <div>
+                <span class="panel-eyebrow">Prioritäten</span>
+                <h2>Nächste Schritte</h2>
+              </div>
+            </div>
+
+            <div id="applicationTaskList" class="application-task-list"></div>
+          </article>
+        </section>
+
+        <section class="dashboard-panel application-notes-panel">
+          <div class="dashboard-panel-header">
+            <div>
+              <span class="panel-eyebrow">Eigene Notizen</span>
+              <h2>Notizen zur Bewerbung</h2>
+            </div>
+          </div>
+
+          <textarea
+            id="applicationNotes"
+            placeholder="Notiere Rückfragen, fehlende Unterlagen oder wichtige Informationen ..."
+          ></textarea>
+
+          <div class="application-notes-actions">
+            <span id="notesSaveStatus">Lokal im Browser gespeichert</span>
+            <button id="saveApplicationNotes" class="button button-primary" type="button">
+              Notizen speichern
+            </button>
+          </div>
+        </section>
+
+        <p class="application-detail-disclaimer">
+          StudienPilot ist ein unabhängiges Planungswerkzeug. Maßgeblich sind
+          ausschließlich die offiziellen Angaben der Universität.
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/rules.js"></script>
+  <script src="js/document-advisor.js"></script>
+  <script src="js/readiness-engine.js"></script>
+  <script src="js/application-detail.js"></script>
+</body>
+</html>

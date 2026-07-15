@@ -1,0 +1,78 @@
+/* StudienPilot v0.3 — program badges and verified dashboard details */
+
+.program-badge-row {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.program-badge {
+  min-height: 24px;
+  padding: 0 9px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 999px;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.admission-free {
+  color: #a6e8c2;
+  border-color: rgba(71, 181, 120, 0.2);
+  background: rgba(71, 181, 120, 0.12);
+}
+
+.admission-restricted {
+  color: #ffd0aa;
+  border-color: rgba(222, 132, 65, 0.2);
+  background: rgba(222, 132, 65, 0.12);
+}
+
+.admission-aptitude,
+.admission-exam {
+  color: #d2c7ff;
+  border-color: rgba(135, 108, 241, 0.22);
+  background: rgba(135, 108, 241, 0.13);
+}
+
+.admission-unknown {
+  color: rgba(255, 255, 255, 0.58);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.language-badge {
+  color: #b9dfff;
+  border-color: rgba(83, 156, 215, 0.18);
+  background: rgba(83, 156, 215, 0.1);
+}
+
+.modal-program-card {
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+.modal-program-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(128, 102, 237, 0.24);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.modal-program-badges {
+  margin-top: 8px;
+}
+
+.modal-program-card > small {
+  flex: 0 0 auto;
+}
+
+.application-meta-grid strong {
+  overflow-wrap: anywhere;
+}

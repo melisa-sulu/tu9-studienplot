@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mein Profil | StudienPilot</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/profile-v0.9.7.css">
+</head>
+<body class="dashboard-page">
+  <div class="dashboard-layout">
+    <aside class="dashboard-sidebar">
+
+      <a href="index.html" class="dashboard-brand">
+
+        <span class="brand-icon">
+          <span>■</span>
+        </span>
+
+        <span class="brand-text">
+          <strong>StudienPilot</strong>
+          <small>TU9 Bewerbungsplaner</small>
+        </span>
+
+      </a>
+
+
+      <nav class="dashboard-navigation">
+
+        <a
+          href="dashboard.html"
+          class="dashboard-nav-item"
+        >
+          <span class="dashboard-nav-icon">⌂</span>
+          <span>Dashboard</span>
+        </a>
+
+        <a
+          href="dashboard.html#applicationsSection"
+          class="dashboard-nav-item"
+        >
+          <span class="dashboard-nav-icon">▣</span>
+          <span>Bewerbungen</span>
+
+          <span
+            class="navigation-count"
+            id="sidebarApplicationCount"
+          >
+            0
+          </span>
+        </a>
+
+        <a
+          href="universities.html"
+          class="dashboard-nav-item"
+        >
+          <span class="dashboard-nav-icon">⌖</span>
+          <span>Universitäten</span>
+        </a>
+
+        <a
+          href="documents.html"
+          class="dashboard-nav-item"
+        >
+          <span class="dashboard-nav-icon">▤</span>
+          <span>Dokumente</span>
+
+          <span
+            class="navigation-count warning"
+            id="sidebarDocumentCount"
+          >
+            0
+          </span>
+        </a>
+
+        <a
+          href="calendar.html"
+          class="dashboard-nav-item"
+        >
+          <span class="dashboard-nav-icon">◷</span>
+          <span>Fristen</span>
+        </a>
+
+        <a
+          href="compare.html"
+          class="dashboard-nav-item"
+        >
+          <span class="dashboard-nav-icon">⇄</span>
+          <span>Vergleich</span>
+        </a>
+
+        <a
+          href="profile.html"
+          class="dashboard-nav-item active"
+        >
+          <span class="dashboard-nav-icon">○</span>
+          <span>Mein Profil</span>
+        </a>
+
+      </nav>
+
+
+      <div class="dashboard-sidebar-bottom">
+
+        <article class="sidebar-profile-card">
+
+          <div class="sidebar-avatar" id="sidebarAvatar">
+            M
+          </div>
+
+          <div class="sidebar-profile-text">
+            <strong id="sidebarUserName">
+              Mein Profil
+            </strong>
+
+            <small id="sidebarProfileStatus">
+              Profil wird geladen
+            </small>
+          </div>
+
+          <a
+            href="profile.html"
+            class="sidebar-profile-arrow"
+            aria-label="Profil öffnen"
+          >
+            →
+          </a>
+
+        </article>
+
+        <p class="dashboard-disclaimer">
+          Unabhängiges Planungsprojekt. Keine offizielle
+          Zulassungsberatung.
+        </p>
+
+      </div>
+
+    </aside>
+    <main class="dashboard-main">
+      <header class="dashboard-topbar">
+
+        <div class="dashboard-search">
+
+          <span aria-hidden="true">⌕</span>
+
+          <input
+            type="search"
+            id="profileSearch"
+            placeholder="Profilfeld suchen"
+          >
+
+        </div>
+
+        <div class="dashboard-top-actions">
+
+          <button
+            type="button"
+            class="topbar-icon-button"
+            aria-label="Benachrichtigungen"
+          >
+            <span>♢</span>
+            <span class="notification-dot"></span>
+          </button>
+
+          <a
+            href="profile.html"
+            class="topbar-user"
+          >
+            <span class="topbar-avatar" id="topbarAvatar">
+              M
+            </span>
+
+            <span class="topbar-user-text">
+              <strong id="topbarUserName">
+                Profil
+              </strong>
+
+              <small>Bachelorbewerbung</small>
+            </span>
+          </a>
+
+        </div>
+
+      </header>
+      <div class="dashboard-content profile-content">
+        <section class="dashboard-welcome">
+          <div>
+            <span class="dashboard-eyebrow">Bewerbungsprofil</span>
+            <h1>Mein <span>Profil</span></h1>
+            <p>Diese Angaben werden für Dokumente, Voraussetzungen und Readiness verwendet.</p>
+          </div>
+          <button class="button button-primary" id="saveProfileTop">Änderungen speichern</button>
+        </section>
+
+        <section class="profile-summary-grid">
+          <article class="dashboard-panel profile-score-card">
+            <div class="profile-score-circle" id="profileScoreCircle" style="--progress:0">
+              <span id="profileScoreValue">0%</span>
+            </div>
+            <div>
+              <span class="panel-eyebrow">Profilstatus</span>
+              <h2 id="profileScoreLabel">Profil wird geprüft</h2>
+              <p id="profileScoreText">Vervollständige deine wichtigsten Angaben.</p>
+            </div>
+          </article>
+          <article class="dashboard-stat-card">
+            <div class="stat-card-header"><span class="stat-icon">○</span><span class="stat-label">Persönlich</span></div>
+            <strong id="personalScore">0%</strong><small>Grundangaben</small>
+          </article>
+          <article class="dashboard-stat-card">
+            <div class="stat-card-header"><span class="stat-icon">◇</span><span class="stat-label">Bildung</span></div>
+            <strong id="educationScore">0%</strong><small>Schule und Studium</small>
+          </article>
+          <article class="dashboard-stat-card">
+            <div class="stat-card-header"><span class="stat-icon">A</span><span class="stat-label">Sprache</span></div>
+            <strong id="languageScore">0%</strong><small>Zertifikate</small>
+          </article>
+        </section>
+
+        <section class="dashboard-panel profile-form-panel">
+          <div class="dashboard-panel-header">
+            <div><span class="panel-eyebrow">Profil bearbeiten</span><h2>Persönliche und akademische Angaben</h2></div>
+          </div>
+
+          <form id="profileForm">
+            <h3>Persönliche Angaben</h3>
+            <div class="profile-form-grid">
+              <label><span>Vorname</span><input id="firstName"></label>
+              <label><span>Nachname</span><input id="lastName"></label>
+              <label><span>E-Mail</span><input id="email" type="email"></label>
+              <label><span>Geburtsdatum</span><input id="birthDate" type="date"></label>
+              <label><span>Staatsangehörigkeitsgruppe</span>
+                <select id="citizenshipGroup">
+                  <option value="">Bitte wählen</option><option value="germany">Deutschland</option>
+                  <option value="euEEA">EU / EWR</option><option value="nonEU">Nicht-EU</option>
+                </select>
+              </label>
+              <label><span>Staatsangehörigkeit</span><input id="citizenshipCountry"></label>
+              <label><span>Wohnsitzland</span><input id="residenceCountry"></label>
+            </div>
+
+            <h3>Schulabschluss</h3>
+            <div class="profile-form-grid">
+              <label><span>Land</span><input id="schoolCountry"></label>
+              <label><span>Abschlussart</span><input id="schoolType"></label>
+              <label><span>Status</span>
+                <select id="schoolStatus"><option value="">Bitte wählen</option>
+                  <option value="completed">Abgeschlossen</option><option value="pending">Ausstehend</option>
+                </select>
+              </label>
+              <label><span>Abschlussjahr</span><input id="graduationYear" type="number"></label>
+              <label><span>Abschlussnote</span><input id="finalGrade"></label>
+              <label><span>Deutsche Note</span><input id="germanGrade"></label>
+            </div>
+
+            <h3>Bisheriges Studium</h3>
+            <div class="profile-form-grid">
+              <label><span>Bereits studiert?</span>
+                <select id="previousStudy"><option value="">Bitte wählen</option>
+                  <option value="yes">Ja</option><option value="no">Nein</option>
+                </select>
+              </label>
+            </div>
+            <div id="previousStudyDetails">
+              <div class="profile-form-grid">
+                <label><span>Land der Hochschule</span><input id="universityCountry"></label>
+                <label><span>Hochschule</span><input id="previousUniversity"></label>
+                <label><span>Studiengang</span><input id="previousProgram"></label>
+                <label><span>Fachsemester</span><input id="studySemesters" type="number"></label>
+                <label><span>Prüfungsanspruch verloren?</span>
+                  <select id="lostExamRight"><option value="">Bitte wählen</option>
+                    <option value="no">Nein</option><option value="yes">Ja</option><option value="unclear">Unklar</option>
+                  </select>
+                </label>
+                <label><span>Transcript</span>
+                  <select id="transcriptAvailable"><option value="">Bitte wählen</option>
+                    <option value="available">Vorhanden</option><option value="pending">Angefordert</option><option value="missing">Fehlt</option>
+                  </select>
+                </label>
+                <label><span>Exmatrikulationsnachweis</span>
+                  <select id="exmatriculationAvailable"><option value="">Bitte wählen</option>
+                    <option value="available">Vorhanden</option><option value="pending">Angefordert</option><option value="missing">Fehlt</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <h3>Sprachen und Studienziel</h3>
+            <div class="profile-form-grid">
+              <label><span>Deutschzertifikat</span>
+                <select id="germanCertificate"><option value="">Bitte wählen</option>
+                  <option value="none">Keins</option><option value="Goethe">Goethe</option>
+                  <option value="TestDaF">TestDaF</option><option value="DSH">DSH</option>
+                  <option value="telc">telc</option><option value="other">Anderes</option>
+                </select>
+              </label>
+              <label><span>Deutschniveau</span><input id="germanCertificateLevel"></label>
+              <label><span>Status Deutschnachweis</span>
+                <select id="germanCertificateStatus"><option value="">Bitte wählen</option>
+                  <option value="available">Vorhanden</option><option value="pending">Ergebnis ausstehend</option>
+                  <option value="planned">Geplant</option><option value="missing">Fehlt</option>
+                </select>
+              </label>
+              <label><span>Zielsemester</span>
+                <select id="targetSemester"><option value="">Bitte wählen</option>
+                  <option value="Wintersemester 2026/27">Wintersemester 2026/27</option>
+                  <option value="Sommersemester 2027">Sommersemester 2027</option>
+                </select>
+              </label>
+            </div>
+          </form>
+
+          <div class="profile-save-row">
+            <span id="profileSaveStatus">Änderungen noch nicht gespeichert</span>
+            <button class="button button-primary" id="saveProfileBottom" type="button">Profil speichern</button>
+          </div>
+        </section>
+
+        <section class="dashboard-panel profile-documents-panel">
+          <div class="dashboard-panel-header">
+            <div><span class="panel-eyebrow">Dokumentenübersicht</span><h2>Aus dem Profil erkannte Unterlagen</h2></div>
+            <a href="documents.html" class="panel-text-button">Dokumente verwalten →</a>
+          </div>
+          <div id="profileDocumentList" class="profile-document-list"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/document-advisor.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

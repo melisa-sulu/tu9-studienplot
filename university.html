@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Universitätsprofil, Bachelorprogramme und Bewerbungsvoraussetzungen.">
+  <title>Universitätsprofil | StudienPilot</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/public-universities-v0.9.9.css">
+  <link rel="stylesheet" href="css/university-content-v1.0.0.css">
+</head>
+
+<body class="public-university-page">
+
+  <header class="public-header">
+    <a href="index.html" class="brand">
+      <span class="brand-icon"><span>■</span></span>
+      <span class="brand-text">
+        <strong>StudienPilot</strong>
+        <small>TU9 Bewerbungsplaner</small>
+      </span>
+    </a>
+
+    <nav class="public-navigation">
+      <a href="index.html">Startseite</a>
+      <a href="universities.html" class="active">TU9 Universitäten</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+
+    <div class="public-header-actions">
+      <a href="onboarding.html" class="button button-ghost">Profil erstellen</a>
+      <a href="dashboard.html" class="button button-small">Dashboard</a>
+    </div>
+  </header>
+
+  <main id="publicUniversityProfile" class="public-main public-profile-main">
+    <a href="universities.html" class="public-back-link">← Alle TU9-Universitäten</a>
+
+    <section id="publicUniversityHero" class="public-profile-hero"></section>
+
+    <section class="public-profile-stat-grid">
+      <article>
+        <span>Bachelorprogramme</span>
+        <strong id="publicProgramCount">0</strong>
+        <small>im StudienPilot-Katalog</small>
+      </article>
+
+      <article>
+        <span>Studienbereiche</span>
+        <strong id="publicSubjectCount">0</strong>
+        <small>verschiedene Fachbereiche</small>
+      </article>
+
+      <article>
+        <span>Unterrichtssprache</span>
+        <strong id="publicLanguageSummary">–</strong>
+        <small>programmspezifisch</small>
+      </article>
+
+      <article>
+        <span>Datenstatus</span>
+        <strong id="publicVerificationStatus">pending</strong>
+        <small>vor Bewerbung prüfen</small>
+      </article>
+    </section>
+
+
+    <section id="universityIdentitySection" class="university-identity-section">
+      <article class="university-identity-main">
+        <span class="public-eyebrow">Was macht sie besonders?</span>
+        <h2 id="universityIdentityTitle">Universitätscharakter</h2>
+        <p id="universityIdentityText"></p>
+
+        <div id="universityHighlightGrid" class="university-highlight-grid"></div>
+      </article>
+
+      <aside class="university-fit-card">
+        <span class="public-eyebrow">Passt besonders zu dir, wenn …</span>
+        <h2 id="universityFitTitle">Studienprofil</h2>
+        <ul id="universityFitList"></ul>
+      </aside>
+    </section>
+
+    <section class="public-profile-grid">
+      <article class="public-content-card public-about-card">
+        <span class="public-eyebrow">Universität im Überblick</span>
+        <h2>Profil & Studienangebot</h2>
+        <p id="publicUniversityDescription"></p>
+
+        <div id="publicSubjectAreas" class="public-subject-grid"></div>
+      </article>
+
+      <aside class="public-content-card public-facts-card">
+        <span class="public-eyebrow">Zahlen & Fakten</span>
+        <h2>Wichtige Informationen</h2>
+
+        <div id="publicUniversityFacts" class="public-fact-list"></div>
+      </aside>
+    </section>
+
+    <section class="public-content-card public-application-card">
+      <div class="public-section-heading">
+        <div>
+          <span class="public-eyebrow">Internationale Bewerbung</span>
+          <h2>Bewerbungswege & Voraussetzungen</h2>
+        </div>
+      </div>
+
+      <div id="publicApplicationFacts" class="public-application-fact-grid"></div>
+
+      <div class="public-verification-warning">
+        <span>!</span>
+        <p>
+          NC, Kontingente, Fristen, Gebühren und Rankings können sich jährlich ändern.
+          Nicht verifizierte Werte werden bewusst nicht als feste Zahl dargestellt.
+        </p>
+      </div>
+    </section>
+
+    <section class="public-content-card public-programs-card">
+      <div class="public-section-heading">
+        <div>
+          <span class="public-eyebrow">Bachelorstudiengänge</span>
+          <h2>Programme & Voraussetzungen</h2>
+        </div>
+
+        <span id="publicVisibleProgramCount" class="public-count-badge">0 Programme</span>
+      </div>
+
+      <div id="publicProgramCategories" class="public-category-nav"></div>
+      <div id="publicProgramList" class="public-program-list"></div>
+    </section>
+
+
+    <section class="public-content-card university-source-section">
+      <div class="public-section-heading">
+        <div>
+          <span class="public-eyebrow">Datenquellen</span>
+          <h2>Offizielle Informationen</h2>
+        </div>
+        <span id="universityLastChecked" class="public-count-badge">Stand: Juli 2026</span>
+      </div>
+
+      <div id="universityOfficialSources" class="university-official-source-grid"></div>
+    </section>
+
+    <section class="public-profile-cta">
+      <div>
+        <span class="public-eyebrow">Bewerbung planen</span>
+        <h2>Du möchtest dich hier bewerben?</h2>
+        <p>
+          Erstelle zuerst dein persönliches Profil. Danach kannst du Universität
+          und Studiengang in deinem Dashboard hinzufügen.
+        </p>
+      </div>
+
+      <div class="public-profile-cta-actions">
+        <a href="onboarding.html" class="button button-primary">
+          Bewerbungsprofil erstellen →
+        </a>
+
+        <a id="publicAddApplicationLink" href="onboarding.html" class="button button-ghost">
+          Studiengang vormerken
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="public-footer">
+    <span>StudienPilot · unabhängiges Portfolioprojekt</span>
+    <span>Offizielle Angaben der Universität bleiben maßgeblich</span>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/university-intelligence-data.js"></script>
+  <script src="js/public-university-profile.js"></script>
+</body>
+</html>

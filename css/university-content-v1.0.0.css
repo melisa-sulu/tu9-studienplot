@@ -1,0 +1,159 @@
+/* StudienPilot v1.0.0 — University-specific profile content */
+
+.university-identity-section {
+  margin-bottom: 18px;
+  display: grid;
+  grid-template-columns: minmax(0,1.4fr) minmax(310px,.6fr);
+  gap: 18px;
+}
+
+.university-identity-main,
+.university-fit-card {
+  padding: 26px;
+  border: 1px solid rgba(255,255,255,.085);
+  border-radius: 18px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,.045),
+      rgba(255,255,255,.018)
+    );
+}
+
+.university-identity-main h2,
+.university-fit-card h2 {
+  color: #fff;
+  font-size: 22px;
+  line-height: 1.35;
+}
+
+.university-identity-main > p {
+  max-width: 850px;
+  margin-top: 13px;
+  color: rgba(255,255,255,.53);
+  font-size: 10px;
+  line-height: 1.75;
+}
+
+.university-highlight-grid {
+  margin-top: 21px;
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 9px;
+}
+
+.university-highlight-card {
+  min-height: 105px;
+  padding: 13px;
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 11px;
+  background: rgba(255,255,255,.022);
+}
+
+.university-highlight-card span,
+.university-highlight-card small {
+  display: block;
+  color: rgba(255,255,255,.38);
+  font-size: 7px;
+}
+
+.university-highlight-card strong {
+  display: block;
+  margin: 11px 0 5px;
+  color: #fff;
+  font-size: 17px;
+}
+
+.university-fit-card ul {
+  margin-top: 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.university-fit-card li {
+  display: grid;
+  grid-template-columns: 26px minmax(0,1fr);
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.university-fit-card li > span {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  color: #bcebd1;
+  border-radius: 8px;
+  background: rgba(69,183,131,.11);
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.university-fit-card li p {
+  margin: 3px 0 0;
+  color: rgba(255,255,255,.51);
+  font-size: 9px;
+  line-height: 1.55;
+}
+
+.university-source-section {
+  margin-top: 18px;
+}
+
+.university-official-source-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px;
+}
+
+.university-official-source-card {
+  padding: 15px;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: 5px 15px;
+  border: 1px solid rgba(255,255,255,.075);
+  border-radius: 12px;
+  background: rgba(255,255,255,.022);
+  transition: border-color .18s ease, transform .18s ease;
+}
+
+.university-official-source-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(128,100,239,.3);
+}
+
+.university-official-source-card span,
+.university-official-source-card small {
+  color: rgba(255,255,255,.38);
+  font-size: 7px;
+}
+
+.university-official-source-card strong {
+  color: #fff;
+  font-size: 10px;
+}
+
+.university-official-source-card b {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: center;
+  color: #cfc4ff;
+  font-size: 8px;
+}
+
+@media (max-width: 1050px) {
+  .university-identity-section {
+    grid-template-columns: 1fr;
+  }
+
+  .university-highlight-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .university-highlight-grid,
+  .university-official-source-grid {
+    grid-template-columns: 1fr;
+  }
+}

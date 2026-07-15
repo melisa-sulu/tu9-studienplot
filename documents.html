@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StudienPilot Dokumentenverwaltung für TU9-Bachelorbewerbungen.">
+  <title>Dokumente | StudienPilot</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/documents-v0.9.1.css">
+</head>
+
+<body class="dashboard-page">
+
+  <div class="dashboard-layout">
+
+    <aside class="dashboard-sidebar">
+
+      <a href="index.html" class="dashboard-brand">
+
+        <span class="brand-icon">
+          <span>■</span>
+        </span>
+
+        <span class="brand-text">
+          <strong>StudienPilot</strong>
+          <small>TU9 Bewerbungsplaner</small>
+        </span>
+
+      </a>
+
+
+      <nav class="dashboard-navigation">
+
+        <a
+          href="dashboard.html"
+          class="dashboard-nav-item"
+        >
+          <span class="dashboard-nav-icon">⌂</span>
+          <span>Dashboard</span>
+        </a>
+
+        <a
+          href="dashboard.html#applicationsSection"
+          class="dashboard-nav-item"
+        >
+          <span class="dashboard-nav-icon">▣</span>
+          <span>Bewerbungen</span>
+
+          <span
+            class="navigation-count"
+            id="sidebarApplicationCount"
+          >
+            0
+          </span>
+        </a>
+
+        <a
+          href="universities.html"
+          class="dashboard-nav-item"
+        >
+          <span class="dashboard-nav-icon">⌖</span>
+          <span>Universitäten</span>
+        </a>
+
+        <a
+          href="documents.html"
+          class="dashboard-nav-item active"
+        >
+          <span class="dashboard-nav-icon">▤</span>
+          <span>Dokumente</span>
+
+          <span
+            class="navigation-count warning"
+            id="sidebarDocumentCount"
+          >
+            0
+          </span>
+        </a>
+
+        <a
+          href="calendar.html"
+          class="dashboard-nav-item"
+        >
+          <span class="dashboard-nav-icon">◷</span>
+          <span>Fristen</span>
+        </a>
+
+        <a
+          href="compare.html"
+          class="dashboard-nav-item"
+        >
+          <span class="dashboard-nav-icon">⇄</span>
+          <span>Vergleich</span>
+        </a>
+
+        <a
+          href="profile.html"
+          class="dashboard-nav-item"
+        >
+          <span class="dashboard-nav-icon">○</span>
+          <span>Mein Profil</span>
+        </a>
+
+      </nav>
+
+
+      <div class="dashboard-sidebar-bottom">
+
+        <article class="sidebar-profile-card">
+
+          <div class="sidebar-avatar" id="sidebarAvatar">
+            M
+          </div>
+
+          <div class="sidebar-profile-text">
+            <strong id="sidebarUserName">
+              Mein Profil
+            </strong>
+
+            <small id="sidebarProfileStatus">
+              Profil wird geladen
+            </small>
+          </div>
+
+          <a
+            href="profile.html"
+            class="sidebar-profile-arrow"
+            aria-label="Profil öffnen"
+          >
+            →
+          </a>
+
+        </article>
+
+        <p class="dashboard-disclaimer">
+          Unabhängiges Planungsprojekt. Keine offizielle
+          Zulassungsberatung.
+        </p>
+
+      </div>
+
+    </aside>
+
+    <main class="dashboard-main">
+
+      <header class="dashboard-topbar">
+
+        <div class="dashboard-search">
+
+          <span aria-hidden="true">⌕</span>
+
+          <input
+            type="search"
+            id="documentGlobalSearch"
+            placeholder="Dokumente suchen"
+          >
+
+        </div>
+
+        <div class="dashboard-top-actions">
+
+          <button
+            type="button"
+            class="topbar-icon-button"
+            aria-label="Benachrichtigungen"
+          >
+            <span>♢</span>
+            <span class="notification-dot"></span>
+          </button>
+
+          <a
+            href="profile.html"
+            class="topbar-user"
+          >
+            <span class="topbar-avatar" id="topbarAvatar">
+              M
+            </span>
+
+            <span class="topbar-user-text">
+              <strong id="topbarUserName">
+                Profil
+              </strong>
+
+              <small>Bachelorbewerbung</small>
+            </span>
+          </a>
+
+        </div>
+
+      </header>
+
+      
+      <div class="dashboard-content documents-dashboard-content">
+
+        <section class="dashboard-welcome documents-welcome">
+          <div>
+            <span class="dashboard-eyebrow">Smart Document Advisor · v0.9</span>
+            <h1>Dokumente <span>zentral verwalten</span></h1>
+            <p>
+              StudienPilot erstellt aus deinem Profil und deinen Bewerbungen
+              automatisch eine persönliche Dokumentencheckliste.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            class="button button-ghost"
+            id="resetDocumentStatuses"
+          >
+            Status zurücksetzen
+          </button>
+        </section>
+
+        <section class="documents-summary-grid">
+
+          <article class="dashboard-panel documents-progress-panel">
+            <div class="documents-progress-ring" id="documentProgressRing" style="--progress: 0;">
+              <span id="documentProgressValue">0%</span>
+            </div>
+
+            <div>
+              <span class="panel-eyebrow">Gesamtfortschritt</span>
+              <h2 id="documentProgressTitle">Dokumente werden geprüft</h2>
+              <p id="documentProgressMessage">
+                Deine Profil- und Bewerbungsdaten werden analysiert.
+              </p>
+            </div>
+          </article>
+
+          <article class="dashboard-stat-card">
+            <div class="stat-card-header">
+              <span class="stat-icon">▤</span>
+              <span class="stat-label">Erforderlich</span>
+            </div>
+            <strong id="requiredDocumentCount">0</strong>
+            <small>Einzigartige Dokumente</small>
+          </article>
+
+          <article class="dashboard-stat-card">
+            <div class="stat-card-header">
+              <span class="stat-icon">!</span>
+              <span class="stat-label">Offen</span>
+            </div>
+            <strong id="missingDocumentCount">0</strong>
+            <small>Noch nicht begonnen</small>
+          </article>
+
+          <article class="dashboard-stat-card">
+            <div class="stat-card-header">
+              <span class="stat-icon">◉</span>
+              <span class="stat-label">Hohe Priorität</span>
+            </div>
+            <strong id="urgentDocumentCount">0</strong>
+            <small>Zeitkritische Unterlagen</small>
+          </article>
+
+        </section>
+
+        <section id="documentWarnings" class="document-warning-list"></section>
+
+        <section class="dashboard-panel documents-main-panel">
+
+          <div class="dashboard-panel-header documents-panel-header">
+            <div>
+              <span class="panel-eyebrow">Zentrale Checkliste</span>
+              <h2>Deine Dokumente</h2>
+            </div>
+
+            <span id="documentListCount" class="navigation-count">0</span>
+          </div>
+
+          <div class="documents-toolbar">
+            <div class="document-filter-group">
+              <button type="button" class="document-filter active" data-filter="all">Alle</button>
+              <button type="button" class="document-filter" data-filter="missing">Fehlend</button>
+              <button type="button" class="document-filter" data-filter="in-progress">In Bearbeitung</button>
+              <button type="button" class="document-filter" data-filter="complete">Fertig</button>
+            </div>
+
+            <label class="dashboard-search document-inline-search">
+              <span aria-hidden="true">⌕</span>
+              <input id="documentSearchInput" type="search" placeholder="Dokument suchen">
+            </label>
+          </div>
+
+          <div id="documentList" class="document-list"></div>
+
+        </section>
+
+        <section class="dashboard-panel documents-applications-panel">
+
+          <div class="dashboard-panel-header application-documents-heading">
+            <div>
+              <span class="panel-eyebrow">Bewerbungsbezogene Analyse</span>
+              <h2>Fehlende Dokumente nach Bewerbung</h2>
+              <p>Wähle eine Bewerbung aus. StudienPilot zeigt dir fehlende Unterlagen, Priorität und den nächsten Schritt.</p>
+            </div>
+            <label class="application-selector-wrap">
+              <span>Bewerbung auswählen</span>
+              <select id="applicationDocumentSelector"></select>
+            </label>
+          </div>
+
+          <div id="selectedApplicationSummary" class="selected-application-summary"></div>
+          <div id="applicationDocumentList" class="application-document-list"></div>
+
+        </section>
+
+        <p class="documents-page-disclaimer">
+          StudienPilot ist ein unabhängiges Planungsprojekt. Offizielle
+          Anforderungen müssen immer auf der Website der Universität geprüft werden.
+        </p>
+
+      </div>
+
+
+    </main>
+
+  </div>
+
+  <dialog id="documentInfoDialog" class="document-dialog">
+    <form method="dialog">
+      <button class="dialog-close" aria-label="Schließen">×</button>
+      <span class="panel-eyebrow">Dokument erklärt</span>
+      <h2 id="dialogDocumentTitle">Dokument</h2>
+      <div id="dialogDocumentContent"></div>
+      <button class="button button-primary dialog-button">Verstanden</button>
+    </form>
+  </dialog>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/rules.js"></script>
+  <script src="js/document-advisor.js"></script>
+  <script src="js/documents-page.js"></script>
+</body>
+</html>

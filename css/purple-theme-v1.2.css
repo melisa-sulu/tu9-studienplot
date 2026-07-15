@@ -1,0 +1,324 @@
+
+/* =========================================================
+   StudienPilot v1.2 — Purple Professional Theme
+   Load AFTER professional-ui-v1.1.css
+   ========================================================= */
+
+:root {
+  --sp-bg-deep: #0c0b28;
+  --sp-bg-main: #141238;
+  --sp-bg-soft: #1b1746;
+  --sp-panel: rgba(31, 26, 72, 0.72);
+  --sp-panel-strong: rgba(37, 30, 84, 0.86);
+  --sp-border: rgba(178, 156, 255, 0.14);
+  --sp-border-strong: rgba(178, 156, 255, 0.23);
+  --sp-accent: #9f86ff;
+  --sp-accent-soft: #c7b9ff;
+  --sp-text: #f7f5ff;
+  --sp-muted: rgba(235, 230, 255, 0.58);
+}
+
+/* Global application background */
+html,
+body {
+  background-color: var(--sp-bg-deep);
+}
+
+body,
+.dashboard-page,
+.public-university-page,
+.landing-page {
+  color: var(--sp-text);
+  background:
+    radial-gradient(
+      circle at 80% -10%,
+      rgba(137, 103, 255, 0.26),
+      transparent 34rem
+    ),
+    radial-gradient(
+      circle at 10% 34%,
+      rgba(89, 67, 187, 0.15),
+      transparent 30rem
+    ),
+    linear-gradient(
+      180deg,
+      #1a1743 0%,
+      #131136 43%,
+      #0c0b28 100%
+    ) !important;
+  background-attachment: fixed !important;
+}
+
+/* Main shells */
+.dashboard-layout,
+.dashboard-main,
+.public-main,
+.landing-shell {
+  background: transparent !important;
+}
+
+/* Sidebar */
+.dashboard-sidebar {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(24, 20, 60, 0.96),
+      rgba(13, 12, 39, 0.96)
+    ) !important;
+  border-right-color: rgba(181, 158, 255, 0.13) !important;
+  box-shadow: 18px 0 50px rgba(5, 3, 25, 0.18);
+}
+
+/* Top bars */
+.dashboard-topbar,
+.public-header,
+.topbar {
+  background: rgba(20, 17, 55, 0.78) !important;
+  border-color: rgba(183, 161, 255, 0.12) !important;
+  backdrop-filter: blur(22px) saturate(130%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(130%) !important;
+}
+
+/* Shared cards and panels */
+.dashboard-panel,
+.dashboard-stat-card,
+.quick-action-card,
+.application-card,
+.document-item,
+.application-document-card,
+.deadline-timeline-item,
+.application-deadline-card,
+.deadline-guidance-grid article,
+.profile-document-item,
+.university-profile-card,
+.public-content-card,
+.public-profile-stat-grid article,
+.public-university-card,
+.public-subject-item,
+.public-fact-item,
+.public-application-fact,
+.public-program-card,
+.about-feature-card,
+.subject-discovery-card,
+.workflow-card,
+.faq-item {
+  border-color: var(--sp-border) !important;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(49, 39, 104, 0.66),
+      rgba(27, 23, 68, 0.66)
+    ) !important;
+  box-shadow:
+    0 18px 45px rgba(4, 2, 25, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.025) !important;
+}
+
+/* Stronger primary panels */
+.dashboard-welcome,
+.next-deadline-card,
+.application-health-panel,
+.profile-score-card,
+.documents-progress-panel,
+.public-bottom-cta,
+.public-profile-cta,
+.landing-cta-section {
+  border-color: var(--sp-border-strong) !important;
+  background:
+    radial-gradient(
+      circle at 88% 0%,
+      rgba(146, 112, 255, 0.18),
+      transparent 24rem
+    ),
+    linear-gradient(
+      140deg,
+      rgba(53, 42, 112, 0.78),
+      rgba(24, 21, 65, 0.78)
+    ) !important;
+}
+
+/* Inputs */
+input,
+select,
+textarea,
+.dashboard-search,
+.document-inline-search {
+  border-color: rgba(181, 158, 255, 0.13) !important;
+  background: rgba(17, 14, 50, 0.56) !important;
+  color: var(--sp-text) !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: rgba(160, 130, 255, 0.65) !important;
+  box-shadow: 0 0 0 3px rgba(128, 98, 235, 0.12) !important;
+}
+
+/* Buttons */
+.button-primary,
+.program-action,
+.program-profile-action,
+.university-profile-open,
+.public-category-button.active,
+.document-filter.active,
+.deadline-filter.active {
+  color: #ffffff !important;
+  border-color: rgba(188, 168, 255, 0.25) !important;
+  background:
+    linear-gradient(
+      135deg,
+      #9174f2,
+      #6549cf
+    ) !important;
+  box-shadow: 0 9px 24px rgba(83, 58, 190, 0.21);
+}
+
+.button-ghost,
+.button-secondary {
+  border-color: rgba(190, 169, 255, 0.16) !important;
+  background: rgba(62, 49, 122, 0.22) !important;
+}
+
+/* Navigation */
+.dashboard-nav-item.active {
+  color: #ffffff !important;
+  border-color: rgba(175, 149, 255, 0.2) !important;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(130, 96, 239, 0.23),
+      rgba(130, 96, 239, 0.07)
+    ) !important;
+  box-shadow: inset 3px 0 0 #9f86ff;
+}
+
+.dashboard-nav-item:hover {
+  background: rgba(127, 96, 224, 0.09) !important;
+}
+
+/* Text */
+.dashboard-welcome h1 span,
+.public-university-list-hero h1 span,
+.landing-section-heading h2 span,
+.university-profile-welcome h1 span,
+.deadline-welcome h1 span,
+.profile-content h1 span {
+  color: var(--sp-accent-soft) !important;
+}
+
+.dashboard-eyebrow,
+.panel-eyebrow,
+.public-eyebrow,
+.landing-section-eyebrow {
+  color: #b9a7ff !important;
+}
+
+/* Decorative top line for larger panels */
+.dashboard-panel,
+.public-content-card,
+.profile-form-panel,
+.deadline-list-panel,
+.documents-main-panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.dashboard-panel::before,
+.public-content-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 1px;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(180, 155, 255, 0.34),
+      transparent
+    );
+}
+
+/* University cards */
+.public-university-card,
+.landing-university-card,
+.university-profile-card {
+  border-color: rgba(185, 163, 255, 0.16) !important;
+}
+
+.public-university-card:hover,
+.landing-university-card:hover,
+.university-profile-card:hover {
+  border-color: rgba(175, 147, 255, 0.4) !important;
+  box-shadow:
+    0 24px 58px rgba(8, 4, 38, 0.3),
+    0 0 38px rgba(119, 88, 230, 0.11) !important;
+}
+
+/* Modal */
+.application-modal-dialog,
+.deadline-modal-dialog,
+.document-dialog {
+  border-color: rgba(190, 168, 255, 0.18) !important;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(37, 30, 84, 0.97),
+      rgba(18, 16, 54, 0.98)
+    ) !important;
+}
+
+/* Landing sections */
+.landing-content-section,
+.landing-content-section:nth-of-type(even) {
+  background:
+    radial-gradient(
+      circle at 85% 5%,
+      rgba(128, 96, 239, 0.11),
+      transparent 28rem
+    ),
+    linear-gradient(
+      180deg,
+      rgba(24, 21, 63, 0.96),
+      rgba(13, 12, 41, 0.97)
+    ) !important;
+}
+
+/* Footer */
+.public-footer,
+.landing-footer-expanded {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(13, 11, 39, 0.98),
+      rgba(7, 7, 27, 0.99)
+    ) !important;
+  border-color: rgba(180, 157, 255, 0.1) !important;
+}
+
+/* Scrollbar */
+* {
+  scrollbar-color: rgba(148, 117, 239, 0.5) rgba(18, 15, 50, 0.5);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(18, 15, 50, 0.55);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid rgba(18, 15, 50, 0.8);
+  border-radius: 8px;
+  background: rgba(148, 117, 239, 0.52);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(164, 137, 248, 0.68);
+}

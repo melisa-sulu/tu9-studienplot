@@ -1,0 +1,243 @@
+
+/* =========================================================
+   StudienPilot v1.2.1 — Light Purple + 110% Scale Fix
+   Load as the LAST stylesheet.
+   ========================================================= */
+
+:root {
+  --sp-bg-deep: #17143b;
+  --sp-bg-main: #211c50;
+  --sp-bg-soft: #29225e;
+  --sp-panel: rgba(49, 39, 104, 0.64);
+  --sp-panel-strong: rgba(56, 44, 118, 0.78);
+  --sp-border: rgba(199, 184, 255, 0.16);
+  --sp-border-strong: rgba(199, 184, 255, 0.27);
+  --sp-accent: #ad96ff;
+  --sp-accent-soft: #d2c6ff;
+  --sp-text: #fbfaff;
+  --sp-muted: rgba(242, 238, 255, 0.66);
+}
+
+/* Overall scale: approximately 110% */
+html {
+  font-size: 110%;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--sp-text) !important;
+  background:
+    radial-gradient(
+      circle at 80% -8%,
+      rgba(165, 134, 255, 0.30),
+      transparent 33rem
+    ),
+    radial-gradient(
+      circle at 12% 30%,
+      rgba(116, 86, 221, 0.20),
+      transparent 30rem
+    ),
+    linear-gradient(
+      180deg,
+      #29235f 0%,
+      #211c50 38%,
+      #17143b 100%
+    ) !important;
+  background-attachment: fixed !important;
+}
+
+/* Preserve layout while enlarging typography and controls */
+button,
+input,
+select,
+textarea,
+a,
+p,
+span,
+small,
+strong,
+label,
+li {
+  font-size: inherit;
+}
+
+/* Public / landing shells */
+.landing-page,
+.public-university-page,
+.dashboard-page {
+  background:
+    radial-gradient(
+      circle at 82% -5%,
+      rgba(169, 137, 255, 0.29),
+      transparent 35rem
+    ),
+    radial-gradient(
+      circle at 10% 36%,
+      rgba(120, 92, 228, 0.18),
+      transparent 31rem
+    ),
+    linear-gradient(
+      180deg,
+      #2b2464 0%,
+      #211b50 42%,
+      #17143b 100%
+    ) !important;
+}
+
+/* Header / sidebar */
+.topbar,
+.public-header,
+.dashboard-topbar {
+  background: rgba(36, 29, 81, 0.76) !important;
+  border-color: rgba(202, 187, 255, 0.16) !important;
+  backdrop-filter: blur(20px) saturate(135%) !important;
+}
+
+.dashboard-sidebar {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(43, 35, 93, 0.96),
+      rgba(24, 20, 60, 0.96)
+    ) !important;
+}
+
+/* Panels: lighter purple, still formal */
+.dashboard-panel,
+.dashboard-stat-card,
+.quick-action-card,
+.application-card,
+.document-item,
+.application-document-card,
+.deadline-timeline-item,
+.application-deadline-card,
+.profile-document-item,
+.public-content-card,
+.public-profile-stat-grid article,
+.about-feature-card,
+.subject-discovery-card,
+.workflow-card,
+.faq-item {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(66, 52, 132, 0.62),
+      rgba(38, 31, 88, 0.64)
+    ) !important;
+  border-color: rgba(204, 190, 255, 0.16) !important;
+}
+
+/* Fix black-on-black text in discover sections */
+.hero-buttons .button-secondary,
+.hero-buttons .button-secondary:visited,
+.landing-text-link,
+.landing-text-link:visited,
+.public-navigation a,
+.public-navigation a:visited,
+.top-navigation a,
+.top-navigation a:visited,
+.university-profile-open,
+.university-profile-open:visited,
+.public-university-card,
+.public-university-card:visited,
+.landing-university-card,
+.landing-university-card:visited,
+.subject-discovery-card,
+.subject-discovery-card:visited {
+  color: #ffffff !important;
+}
+
+.hero-buttons .button-secondary {
+  background: rgba(92, 70, 171, 0.34) !important;
+  border: 1px solid rgba(215, 201, 255, 0.22) !important;
+}
+
+.hero-buttons .button-secondary:hover {
+  background: rgba(116, 88, 213, 0.46) !important;
+  border-color: rgba(222, 211, 255, 0.34) !important;
+}
+
+.public-university-card h2,
+.public-university-card p,
+.public-card-meta,
+.landing-university-card h3,
+.landing-university-card p,
+.landing-university-card-meta,
+.subject-discovery-card h3,
+.subject-discovery-card p,
+.subject-discovery-card strong {
+  color: #ffffff !important;
+}
+
+.public-university-card p,
+.landing-university-card p,
+.subject-discovery-card p {
+  color: rgba(255,255,255,.68) !important;
+}
+
+/* Larger university page cards */
+.public-university-grid,
+.landing-university-grid {
+  gap: 22px !important;
+}
+
+.public-university-card,
+.landing-university-card {
+  min-height: 420px !important;
+}
+
+.public-university-card h2,
+.landing-university-card h3 {
+  font-size: 1.2rem !important;
+}
+
+.public-university-card p,
+.landing-university-card p {
+  font-size: .78rem !important;
+  line-height: 1.65 !important;
+}
+
+/* Headings */
+.hero-content h1,
+.public-university-list-hero h1,
+.public-profile-hero h1 {
+  line-height: 1.02 !important;
+}
+
+.dashboard-content,
+.public-main,
+.landing-content-section {
+  font-size: 1rem;
+}
+
+/* Buttons and controls slightly larger */
+.button,
+.deadline-filter,
+.document-filter,
+.public-category-button,
+.program-category-button {
+  min-height: 42px !important;
+  padding-left: 15px !important;
+  padding-right: 15px !important;
+}
+
+/* Accent colors */
+.dashboard-welcome h1 span,
+.public-university-list-hero h1 span,
+.landing-section-heading h2 span,
+.deadline-welcome h1 span,
+.profile-content h1 span,
+.university-profile-welcome h1 span {
+  color: #d0c2ff !important;
+}
+
+/* Footer */
+.public-footer,
+.landing-footer-expanded {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(27, 23, 67, 0.98),
+      rgba(18, 15, 48, 0.99)
+    ) !important;
+}

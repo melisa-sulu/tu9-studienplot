@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Universitäten vergleichen | StudienPilot</title>
+
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/compare-v0.7.css">
+  <link rel="stylesheet" href="css/live-dashboard-v1.0.2.css">
+</head>
+
+<body class="compare-page">
+
+  <div class="compare-layout">
+
+    <aside class="compare-sidebar">
+      <a href="index.html" class="compare-brand">
+        <span class="brand-icon"><span>■</span></span>
+        <span class="brand-text">
+          <strong>StudienPilot</strong>
+          <small>TU9 Bewerbungsplaner</small>
+        </span>
+      </a>
+
+      <nav class="compare-navigation">
+        <a href="dashboard.html"><span>⌂</span>Dashboard</a>
+        <a href="dashboard.html#applicationsSection"><span>▣</span>Bewerbungen</a>
+        <a href="universities.html"><span>⌖</span>Universitäten</a>
+        <a href="documents.html"><span>▤</span>Dokumente</a>
+        <a href="calendar.html"><span>◷</span>Fristen</a>
+        <a href="compare.html" class="active"><span>⇄</span>Vergleich</a>
+        <a href="profile.html"><span>○</span>Mein Profil</a>
+      </nav>
+
+      <div class="compare-sidebar-note">
+        <strong>Vergleichsansicht</strong>
+        <p>
+          Vergleiche bis zu drei Bachelorprogramme anhand der
+          hinterlegten Studien- und Bewerbungsdaten.
+        </p>
+      </div>
+    </aside>
+
+    <main class="compare-main">
+
+      <header class="compare-topbar">
+        <a href="dashboard.html" class="compare-back-link">← Dashboard</a>
+        <span class="compare-topbar-status">Bachelor · 1. Fachsemester</span>
+      </header>
+
+      <div class="compare-content">
+
+        <section class="compare-heading">
+          <div>
+            <span class="compare-eyebrow">TU9 PROGRAMMVERGLEICH</span>
+            <h1>Studiengänge direkt vergleichen</h1>
+            <p>
+              Wähle bis zu drei Programme. StudienPilot stellt
+              Studienstruktur, Sprache und Bewerbungsmerkmale
+              übersichtlich gegenüber.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            class="compare-clear-button"
+            id="clearComparisonButton"
+          >
+            Auswahl leeren
+          </button>
+        </section>
+
+        <section class="compare-picker-panel">
+
+          <div class="compare-picker-toolbar">
+
+            <label class="compare-search-field">
+              <span>⌕</span>
+              <input
+                type="search"
+                id="compareSearchInput"
+                placeholder="Programm oder Universität suchen"
+              >
+            </label>
+
+            <select id="compareUniversityFilter">
+              <option value="all">Alle Universitäten</option>
+            </select>
+
+            <select id="compareLanguageFilter">
+              <option value="all">Alle Sprachen</option>
+              <option value="deutsch">Deutsch</option>
+              <option value="englisch">Englisch</option>
+            </select>
+
+            <select id="compareSubjectFilter">
+              <option value="all">Alle Fachbereiche</option>
+            </select>
+          </div>
+
+          <div class="compare-selection-status">
+            <span id="compareResultCount">0 Programme</span>
+            <strong id="compareSelectionCount">0 / 3 ausgewählt</strong>
+          </div>
+
+          <div class="compare-program-list" id="compareProgramList"></div>
+        </section>
+
+        <section class="compare-selected-section">
+          <div class="compare-section-heading">
+            <span class="compare-eyebrow">DEINE AUSWAHL</span>
+            <h2>Vergleich</h2>
+          </div>
+
+          <div class="compare-empty-state" id="compareEmptyState">
+            <span>⇄</span>
+            <h3>Noch keine Programme ausgewählt</h3>
+            <p>
+              Wähle oben zwei oder drei Programme aus, um die
+              Vergleichstabelle zu öffnen.
+            </p>
+          </div>
+
+          <div class="compare-table-wrapper" id="compareTableWrapper" hidden>
+            <div
+              class="compare-program-header-grid"
+              id="compareProgramHeaderGrid"
+            ></div>
+
+            <div class="compare-table" id="compareTable"></div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/rules.js"></script>
+  <script src="js/compare.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Bewerbungsprofil erstellen | StudienPilot</title>
+
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body class="onboarding-page">
+
+  <main class="onboarding-layout">
+
+    <!-- SOL MENÜ -->
+    <aside class="onboarding-sidebar">
+
+      <a href="index.html" class="onboarding-brand">
+        <span class="brand-icon">
+          <span>■</span>
+        </span>
+
+        <span class="brand-text">
+          <strong>StudienPilot</strong>
+          <small>TU9 Bewerbungsplaner</small>
+        </span>
+      </a>
+
+      <nav class="step-navigation" aria-label="Profilfortschritt">
+
+        <button class="step-nav-item active" data-step-target="1">
+          <span class="step-number">1</span>
+          <span>Allgemeine Angaben</span>
+        </button>
+
+        <button class="step-nav-item" data-step-target="2">
+          <span class="step-number">2</span>
+          <span>Staatsangehörigkeit</span>
+        </button>
+
+        <button class="step-nav-item" data-step-target="3">
+          <span class="step-number">3</span>
+          <span>Schulabschluss</span>
+        </button>
+
+        <button class="step-nav-item" data-step-target="4">
+          <span class="step-number">4</span>
+          <span>Bisheriges Studium</span>
+        </button>
+
+        <button class="step-nav-item" data-step-target="5">
+          <span class="step-number">5</span>
+          <span>Notensystem</span>
+        </button>
+
+        <button class="step-nav-item" data-step-target="6">
+          <span class="step-number">6</span>
+          <span>Sprachkenntnisse</span>
+        </button>
+
+        <button class="step-nav-item" data-step-target="7">
+          <span class="step-number">7</span>
+          <span>Gewünschtes Semester</span>
+        </button>
+
+        <button class="step-nav-item" data-step-target="8">
+          <span class="step-number">8</span>
+          <span>Profilübersicht</span>
+        </button>
+
+      </nav>
+
+      <div class="sidebar-help">
+        <span class="sidebar-help-icon">?</span>
+
+        <div>
+          <strong>Warum fragen wir das?</strong>
+
+          <p>
+            Deine Angaben helfen dabei, Dokumente und
+            Voraussetzungen zu personalisieren.
+          </p>
+        </div>
+      </div>
+
+    </aside>
+
+
+    <!-- SAĞ FORM ALANI -->
+    <section class="onboarding-main">
+
+      <header class="onboarding-topbar">
+
+        <div>
+          <span id="stepLabel">Schritt 1 von 8</span>
+
+          <div class="progress-track">
+            <div
+              class="progress-value"
+              id="progressValue"
+              style="width: 12.5%;"
+            ></div>
+          </div>
+        </div>
+
+        <a href="index.html" class="onboarding-close">
+          Speichern und später fortfahren
+        </a>
+
+      </header>
+
+
+      <div class="onboarding-content">
+
+        <!-- ADIM 1 -->
+        <section class="form-step active" data-step="1">
+
+          <div class="step-heading">
+            <span class="step-eyebrow">Persönliche Angaben</span>
+
+            <h1>Lass uns dein Bewerbungsprofil erstellen</h1>
+
+            <p>
+              Nur ein paar Fragen – danach erhältst du einen
+              persönlichen Plan für deine Bachelorbewerbungen.
+            </p>
+          </div>
+
+          <div class="form-card">
+
+            <div class="form-grid">
+
+              <label class="form-field">
+                <span>Vorname</span>
+
+                <input
+                  type="text"
+                  id="firstName"
+                  placeholder="Dein Vorname"
+                  autocomplete="given-name"
+                >
+              </label>
+
+              <label class="form-field">
+                <span>Nachname</span>
+
+                <input
+                  type="text"
+                  id="lastName"
+                  placeholder="Dein Nachname"
+                  autocomplete="family-name"
+                >
+              </label>
+
+              <label class="form-field">
+                <span>E-Mail <small>(optional)</small></span>
+
+                <input
+                  type="email"
+                  id="email"
+                  placeholder="name@beispiel.de"
+                  autocomplete="email"
+                >
+              </label>
+
+              <label class="form-field">
+                <span>Geburtsdatum <small>(optional)</small></span>
+
+                <input
+                  type="date"
+                  id="birthDate"
+                >
+              </label>
+
+            </div>
+
+            <div class="privacy-note">
+              <span>✓</span>
+
+              <p>
+                Deine Angaben werden lokal in deinem Browser
+                gespeichert und nicht automatisch übertragen.
+              </p>
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- ADIM 2 -->
+        <section class="form-step" data-step="2">
+
+          <div class="step-heading">
+            <span class="step-eyebrow">Bewerbungsstatus</span>
+
+            <h1>Welche Staatsangehörigkeit besitzt du?</h1>
+
+            <p>
+              Die Bewerbungswege können sich je nach
+              Staatsangehörigkeit unterscheiden.
+            </p>
+          </div>
+
+          <div class="choice-grid">
+
+            <button
+              type="button"
+              class="choice-card"
+              data-field="citizenshipGroup"
+              data-value="Deutschland"
+            >
+              <span class="choice-icon">DE</span>
+
+              <strong>Deutschland</strong>
+
+              <small>Deutsche Staatsangehörigkeit</small>
+            </button>
+
+            <button
+              type="button"
+              class="choice-card"
+              data-field="citizenshipGroup"
+              data-value="EU/EWR"
+            >
+              <span class="choice-icon">EU</span>
+
+              <strong>EU / EWR</strong>
+
+              <small>EU- oder EWR-Staatsangehörigkeit</small>
+            </button>
+
+            <button
+              type="button"
+              class="choice-card"
+              data-field="citizenshipGroup"
+              data-value="Schweiz"
+            >
+              <span class="choice-icon">CH</span>
+
+              <strong>Schweiz</strong>
+
+              <small>Schweizer Staatsangehörigkeit</small>
+            </button>
+
+            <button
+              type="button"
+              class="choice-card"
+              data-field="citizenshipGroup"
+              data-value="Nicht-EU"
+            >
+              <span class="choice-icon">INT</span>
+
+              <strong>Nicht-EU</strong>
+
+              <small>Drittstaatsangehörigkeit</small>
+            </button>
+
+            <button
+              type="button"
+              class="choice-card"
+              data-field="citizenshipGroup"
+              data-value="Mehrere"
+            >
+              <span class="choice-icon">+</span>
+
+              <strong>Mehrere Staatsangehörigkeiten</strong>
+
+              <small>Mehr als eine Staatsangehörigkeit</small>
+            </button>
+
+          </div>
+
+          <div class="form-card compact-card">
+
+            <label class="form-field">
+              <span>Konkrete Staatsangehörigkeit</span>
+
+              <input
+                type="text"
+                id="citizenshipCountry"
+                placeholder="z. B. Türkei, Indien oder Brasilien"
+              >
+            </label>
+
+            <label class="form-field">
+              <span>Aktueller Wohnsitz</span>
+
+              <input
+                type="text"
+                id="residenceCountry"
+                placeholder="Land deines aktuellen Wohnsitzes"
+              >
+            </label>
+
+          </div>
+
+        </section>
+
+
+        <!-- ADIM 3 -->
+        <section class="form-step" data-step="3">
+
+          <div class="step-heading">
+            <span class="step-eyebrow">Hochschulzugangsberechtigung</span>
+
+            <h1>Welchen Schulabschluss hast du?</h1>
+
+            <p>
+              Entscheidend sind Abschlussart, Abschlussland und
+              der aktuelle Stand deines Zeugnisses.
+            </p>
+          </div>
+
+          <div class="form-card">
+
+            <div class="form-grid">
+
+              <label class="form-field">
+                <span>Land des Schulabschlusses</span>
+
+                <input
+                  type="text"
+                  id="schoolCountry"
+                  placeholder="z. B. Deutschland oder Türkei"
+                >
+              </label>
+
+              <label class="form-field">
+                <span>Art des Schulabschlusses</span>
+
+                <select id="schoolType">
+                  <option value="">Bitte auswählen</option>
+                  <option value="Abitur">
+                    Allgemeine Hochschulreife / Abitur
+                  </option>
+                  <option value="Fachgebundene Hochschulreife">
+                    Fachgebundene Hochschulreife
+                  </option>
+                  <option value="Fachhochschulreife">
+                    Fachhochschulreife
+                  </option>
+                  <option value="IB">
+                    International Baccalaureate
+                  </option>
+                  <option value="European Baccalaureate">
+                    European Baccalaureate
+                  </option>
+                  <option value="Studienkolleg">
+                    Studienkolleg + Feststellungsprüfung
+                  </option>
+                  <option value="Foreign Certificate">
+                    Ausländischer Schulabschluss
+                  </option>
+                  <option value="Other">
+                    Sonstiger Abschluss
+                  </option>
+                </select>
+              </label>
+
+              <label class="form-field">
+                <span>Status des Abschlusses</span>
+
+                <select id="schoolStatus">
+                  <option value="">Bitte auswählen</option>
+                  <option value="Completed">
+                    Abschluss bereits erhalten
+                  </option>
+                  <option value="Pending">
+                    Abschluss steht noch aus
+                  </option>
+                  <option value="Temporary certificate">
+                    Vorläufiges Zeugnis vorhanden
+                  </option>
+                </select>
+              </label>
+
+              <label class="form-field">
+                <span>Abschlussjahr</span>
+
+                <input
+                  type="number"
+                  id="graduationYear"
+                  min="1980"
+                  max="2035"
+                  placeholder="z. B. 2026"
+                >
+              </label>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- ADIM 4 -->
+        <section class="form-step" data-step="4">
+
+          <div class="step-heading">
+            <span class="step-eyebrow">Hochschulvergangenheit</span>
+
+            <h1>Hast du bereits an einer Hochschule studiert?</h1>
+
+            <p>
+              Frühere Studienzeiten können zusätzliche Dokumente
+              oder Prüfungen erfordern.
+            </p>
+          </div>
+
+          <div class="binary-choice">
+
+            <button
+              type="button"
+              class="choice-card horizontal-choice"
+              data-field="previousStudy"
+              data-value="yes"
+            >
+              <span class="choice-icon">✓</span>
+
+              <div>
+                <strong>Ja</strong>
+                <small>Ich habe bereits studiert</small>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              class="choice-card horizontal-choice"
+              data-field="previousStudy"
+              data-value="no"
+            >
+              <span class="choice-icon">–</span>
+
+              <div>
+                <strong>Nein</strong>
+                <small>Ich habe noch nicht studiert</small>
+              </div>
+            </button>
+
+          </div>
+
+          <div class="form-card" id="previousStudyDetails">
+
+            <div class="form-grid">
+
+              <label class="form-field">
+                <span>Land der Hochschule</span>
+
+                <input
+                  type="text"
+                  id="universityCountry"
+                  placeholder="z. B. Deutschland"
+                >
+              </label>
+
+              <label class="form-field">
+                <span>Name der Hochschule</span>
+
+                <input
+                  type="text"
+                  id="previousUniversity"
+                  placeholder="Name der Hochschule"
+                >
+              </label>
+
+              <label class="form-field">
+                <span>Studiengang</span>
+
+                <input
+                  type="text"
+                  id="previousProgram"
+                  placeholder="z. B. Maschinenbau"
+                >
+              </label>
+
+              <label class="form-field">
+                <span>Anzahl der Hochschulsemester</span>
+
+                <input
+                  type="number"
+                  id="studySemesters"
+                  min="0"
+                  max="50"
+                  placeholder="z. B. 3"
+                >
+              </label>
+
+              <label class="form-field full-width">
+                <span>
+                  Hast du den Prüfungsanspruch in einem gleichen
+                  oder verwandten Studiengang endgültig verloren?
+                </span>
+
+                <select id="lostExamRight">
+                  <option value="">Bitte auswählen</option>
+                  <option value="no">Nein</option>
+                  <option value="yes">Ja</option>
+                  <option value="unknown">Nicht sicher</option>
+                </select>
+              </label>
+
+              <label class="form-field">
+                <span>Exmatrikulationsbescheinigung</span>
+
+                <select id="exmatriculationAvailable">
+                  <option value="">Bitte auswählen</option>
+                  <option value="available">Vorhanden</option>
+                  <option value="missing">Noch nicht vorhanden</option>
+                  <option value="not-applicable">Nicht erforderlich</option>
+                </select>
+              </label>
+
+              <label class="form-field">
+                <span>Transcript / Notenübersicht</span>
+
+                <select id="transcriptAvailable">
+                  <option value="">Bitte auswählen</option>
+                  <option value="available">Vorhanden</option>
+                  <option value="missing">Noch nicht vorhanden</option>
+                </select>
+              </label>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- ADIM 5 -->
+        <section class="form-step" data-step="5">
+
+          <div class="step-heading">
+            <span class="step-eyebrow">Abschlussnote</span>
+
+            <h1>Wie funktioniert dein Notensystem?</h1>
+
+            <p>
+              Notensysteme unterscheiden sich international.
+              Trage deshalb die wichtigsten Werte ein.
+            </p>
+          </div>
+
+          <div class="form-card">
+
+            <div class="form-grid">
+
+              <label class="form-field">
+                <span>Deine Abschlussnote</span>
+
+                <input
+                  type="number"
+                  id="finalGrade"
+                  step="0.01"
+                  placeholder="z. B. 87,5 oder 1,7"
+                >
+              </label>
+
+              <label class="form-field">
+                <span>Beste mögliche Note</span>
+
+                <input
+                  type="number"
+                  id="bestGrade"
+                  step="0.01"
+                  placeholder="z. B. 100 oder 1"
+                >
+              </label>
+
+              <label class="form-field">
+                <span>Niedrigste Bestehensnote</span>
+
+                <input
+                  type="number"
+                  id="passingGrade"
+                  step="0.01"
+                  placeholder="z. B. 50 oder 4"
+                >
+              </label>
+
+              <label class="form-field">
+                <span>Offizielle deutsche Umrechnung vorhanden?</span>
+
+                <select id="germanGradeAvailable">
+                  <option value="">Bitte auswählen</option>
+                  <option value="yes">Ja</option>
+                  <option value="no">Nein</option>
+                </select>
+              </label>
+
+              <label class="form-field full-width">
+                <span>Deutsche Note <small>(falls vorhanden)</small></span>
+
+                <input
+                  type="number"
+                  id="germanGrade"
+                  step="0.01"
+                  min="1"
+                  max="6"
+                  placeholder="z. B. 1,8"
+                >
+              </label>
+
+            </div>
+
+            <div class="information-box">
+              Diese Eingaben dienen nur der Planung. StudienPilot
+              führt keine offizielle Zeugnisbewertung durch.
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- ADIM 6 -->
+        <section class="form-step" data-step="6">
+
+          <div class="step-heading">
+            <span class="step-eyebrow">Sprachnachweise</span>
+
+            <h1>Welche Sprachkenntnisse kannst du nachweisen?</h1>
+
+            <p>
+              Wähle vorhandene oder noch ausstehende
+              Sprachzertifikate aus.
+            </p>
+          </div>
+
+          <div class="language-columns">
+
+            <div class="form-card">
+
+              <h2>Deutsch</h2>
+
+              <label class="form-field">
+                <span>Nachweis</span>
+
+                <select id="germanCertificate">
+                  <option value="">Bitte auswählen</option>
+                  <option value="German Abitur">
+                    Deutsches Abitur
+                  </option>
+                  <option value="DSH">
+                    DSH
+                  </option>
+                  <option value="TestDaF">
+                    TestDaF
+                  </option>
+                  <option value="Goethe">
+                    Goethe-Zertifikat
+                  </option>
+                  <option value="telc">
+                    telc
+                  </option>
+                  <option value="FSP">
+                    Feststellungsprüfung
+                  </option>
+                  <option value="none">
+                    Noch kein Nachweis
+                  </option>
+                </select>
+              </label>
+
+              <label class="form-field">
+                <span>Niveau / Ergebnis</span>
+
+                <input
+                  type="text"
+                  id="germanCertificateLevel"
+                  placeholder="z. B. C2, DSH-2 oder 4×4"
+                >
+              </label>
+
+              <label class="form-field">
+                <span>Status</span>
+
+                <select id="germanCertificateStatus">
+                  <option value="">Bitte auswählen</option>
+                  <option value="available">Ergebnis vorhanden</option>
+                  <option value="pending">Ergebnis ausstehend</option>
+                  <option value="planned">Prüfung geplant</option>
+                  <option value="none">Noch nicht begonnen</option>
+                </select>
+              </label>
+
+            </div>
+
+            <div class="form-card">
+
+              <h2>Englisch</h2>
+
+              <label class="form-field">
+                <span>Nachweis</span>
+
+                <select id="englishCertificate">
+                  <option value="">Bitte auswählen</option>
+                  <option value="IELTS">IELTS</option>
+                  <option value="TOEFL">TOEFL</option>
+                  <option value="Cambridge">Cambridge</option>
+                  <option value="School certificate">
+                    Schulischer Nachweis
+                  </option>
+                  <option value="Medium of instruction">
+                    Unterrichtssprache Englisch
+                  </option>
+                  <option value="none">
+                    Noch kein Nachweis
+                  </option>
+                </select>
+              </label>
+
+              <label class="form-field">
+                <span>Niveau / Ergebnis</span>
+
+                <input
+                  type="text"
+                  id="englishCertificateLevel"
+                  placeholder="z. B. IELTS 7.0 oder TOEFL 95"
+                >
+              </label>
+
+              <label class="form-field">
+                <span>Status</span>
+
+                <select id="englishCertificateStatus">
+                  <option value="">Bitte auswählen</option>
+                  <option value="available">Ergebnis vorhanden</option>
+                  <option value="pending">Ergebnis ausstehend</option>
+                  <option value="planned">Prüfung geplant</option>
+                  <option value="none">Kein Nachweis</option>
+                </select>
+              </label>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- ADIM 7 -->
+        <section class="form-step" data-step="7">
+
+          <div class="step-heading">
+            <span class="step-eyebrow">Studienbeginn</span>
+
+            <h1>Wann möchtest du dein Studium beginnen?</h1>
+
+            <p>
+              Es werden nur Bachelorbewerbungen für das
+              1. Fachsemester berücksichtigt.
+            </p>
+          </div>
+
+          <div class="choice-grid two-columns">
+
+            <button
+              type="button"
+              class="choice-card large-choice"
+              data-field="targetSemester"
+              data-value="Wintersemester 2026/27"
+            >
+              <span class="choice-icon">WS</span>
+
+              <strong>Wintersemester 2026/27</strong>
+
+              <small>Studienbeginn im Herbst 2026</small>
+            </button>
+
+            <button
+              type="button"
+              class="choice-card large-choice"
+              data-field="targetSemester"
+              data-value="Sommersemester 2027"
+            >
+              <span class="choice-icon">SS</span>
+
+              <strong>Sommersemester 2027</strong>
+
+              <small>Studienbeginn im Frühjahr 2027</small>
+            </button>
+
+          </div>
+
+          <div class="form-card compact-card">
+
+            <label class="form-field">
+              <span>Gewünschter Abschluss</span>
+
+              <select id="degreeType">
+                <option value="Bachelor">Bachelor</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span>Fachsemester</span>
+
+              <select id="applicationSemester">
+                <option value="1. Fachsemester">
+                  1. Fachsemester
+                </option>
+              </select>
+            </label>
+
+          </div>
+
+        </section>
+
+
+        <!-- ADIM 8 -->
+        <section class="form-step" data-step="8">
+
+          <div class="step-heading">
+            <span class="step-eyebrow">Fast geschafft</span>
+
+            <h1>Dein Bewerbungsprofil ist bereit</h1>
+
+            <p>
+              Kontrolliere die wichtigsten Angaben. Du kannst sie
+              später jederzeit unter „Mein Profil“ ändern.
+            </p>
+          </div>
+
+          <div class="profile-summary" id="profileSummary"></div>
+
+          <div class="finish-box">
+            <div>
+              <span class="finish-icon">✓</span>
+
+              <div>
+                <strong>Profil erfolgreich erstellt</strong>
+
+                <p>
+                  Als Nächstes kannst du deine erste TU9-Bewerbung
+                  hinzufügen.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+
+        <!-- ALT BUTONLAR -->
+        <footer class="onboarding-actions">
+
+          <button
+            type="button"
+            class="button onboarding-back"
+            id="backButton"
+            disabled
+          >
+            ← Zurück
+          </button>
+
+          <span class="autosave-text">
+            Änderungen werden automatisch gespeichert
+          </span>
+
+          <button
+            type="button"
+            class="button button-primary onboarding-next"
+            id="nextButton"
+          >
+            Weiter →
+          </button>
+
+        </footer>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/onboarding.js"></script>
+
+</body>
+</html>

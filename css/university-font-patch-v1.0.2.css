@@ -1,0 +1,46 @@
+/* StudienPilot v1.0.2 - University Discover Typography Patch */
+
+/* Hero */
+.public-university-list-hero h1{
+  font-size:clamp(56px,6.5vw,92px);
+}
+.public-university-list-hero p{
+  font-size:15px;
+}
+
+/* Card */
+.public-card-city{
+  font-size:10px;
+}
+.public-university-card h2{
+  font-size:20px;
+}
+.public-university-card p{
+  font-size:11px;
+}
+.public-card-meta{
+  font-size:9px;
+}
+
+/* Sections */
+.public-content-card h2{
+  font-size:24px;
+}
+.public-about-card>p,
+.public-verification-warning p{
+  font-size:11px;
+}
+
+.public-subject-item strong,
+.public-fact-item strong,
+.public-application-fact strong{
+  font-size:10px;
+}
+
+.public-program-header h3{
+  font-size:15px;
+}
+.public-program-header p,
+.public-program-requirement strong{
+  font-size:10px;
+}

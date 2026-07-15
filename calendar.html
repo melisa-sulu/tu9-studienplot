@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fristen und Aufgaben für TU9-Bewerbungen verwalten.">
+  <title>Fristen | StudienPilot</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/calendar-v0.9.8.css">
+  <link rel="stylesheet" href="css/live-dashboard-v1.0.2.css">
+</head>
+<body class="dashboard-page">
+  <div class="dashboard-layout">
+    <aside class="dashboard-sidebar">
+
+      <a href="index.html" class="dashboard-brand">
+
+        <span class="brand-icon">
+          <span>■</span>
+        </span>
+
+        <span class="brand-text">
+          <strong>StudienPilot</strong>
+          <small>TU9 Bewerbungsplaner</small>
+        </span>
+
+      </a>
+
+
+      <nav class="dashboard-navigation">
+
+        <a
+          href="dashboard.html"
+          class="dashboard-nav-item"
+        >
+          <span class="dashboard-nav-icon">⌂</span>
+          <span>Dashboard</span>
+        </a>
+
+        <a
+          href="dashboard.html#applicationsSection"
+          class="dashboard-nav-item"
+        >
+          <span class="dashboard-nav-icon">▣</span>
+          <span>Bewerbungen</span>
+
+          <span
+            class="navigation-count"
+            id="sidebarApplicationCount"
+          >
+            0
+          </span>
+        </a>
+
+        <a
+          href="universities.html"
+          class="dashboard-nav-item"
+        >
+          <span class="dashboard-nav-icon">⌖</span>
+          <span>Universitäten</span>
+        </a>
+
+        <a
+          href="documents.html"
+          class="dashboard-nav-item"
+        >
+          <span class="dashboard-nav-icon">▤</span>
+          <span>Dokumente</span>
+
+          <span
+            class="navigation-count warning"
+            id="sidebarDocumentCount"
+          >
+            0
+          </span>
+        </a>
+
+        <a
+          href="calendar.html"
+          class="dashboard-nav-item active"
+        >
+          <span class="dashboard-nav-icon">◷</span>
+          <span>Fristen</span>
+        </a>
+
+        <a
+          href="compare.html"
+          class="dashboard-nav-item"
+        >
+          <span class="dashboard-nav-icon">⇄</span>
+          <span>Vergleich</span>
+        </a>
+
+        <a
+          href="profile.html"
+          class="dashboard-nav-item"
+        >
+          <span class="dashboard-nav-icon">○</span>
+          <span>Mein Profil</span>
+        </a>
+
+      </nav>
+
+
+      <div class="dashboard-sidebar-bottom">
+
+        <article class="sidebar-profile-card">
+
+          <div class="sidebar-avatar" id="sidebarAvatar">
+            M
+          </div>
+
+          <div class="sidebar-profile-text">
+            <strong id="sidebarUserName">
+              Mein Profil
+            </strong>
+
+            <small id="sidebarProfileStatus">
+              Profil wird geladen
+            </small>
+          </div>
+
+          <a
+            href="profile.html"
+            class="sidebar-profile-arrow"
+            aria-label="Profil öffnen"
+          >
+            →
+          </a>
+
+        </article>
+
+        <p class="dashboard-disclaimer">
+          Unabhängiges Planungsprojekt. Keine offizielle
+          Zulassungsberatung.
+        </p>
+
+      </div>
+
+    </aside>
+
+    <main class="dashboard-main">
+      <header class="dashboard-topbar">
+
+        <div class="dashboard-search">
+
+          <span aria-hidden="true">⌕</span>
+
+          <input
+            type="search"
+            id="deadlineGlobalSearch"
+            placeholder="Frist oder Aufgabe suchen"
+          >
+
+        </div>
+
+        <div class="dashboard-top-actions">
+
+          <button
+            type="button"
+            class="topbar-icon-button"
+            aria-label="Benachrichtigungen"
+          >
+            <span>♢</span>
+            <span class="notification-dot"></span>
+          </button>
+
+          <a
+            href="profile.html"
+            class="topbar-user"
+          >
+            <span class="topbar-avatar" id="topbarAvatar">
+              M
+            </span>
+
+            <span class="topbar-user-text">
+              <strong id="topbarUserName">
+                Profil
+              </strong>
+
+              <small>Bachelorbewerbung</small>
+            </span>
+          </a>
+
+        </div>
+
+      </header>
+
+      <div class="dashboard-content deadline-center-content">
+
+        <section class="dashboard-welcome deadline-welcome">
+          <div>
+            <span class="dashboard-eyebrow">Deadline Center</span>
+            <h1>Fristen & <span>Aufgaben</span></h1>
+            <p>
+              Verfolge Bewerbungsfristen, Dokumententermine und eigene Aufgaben
+              in einer gemeinsamen Übersicht.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            class="button button-primary"
+            id="openDeadlineModal"
+          >
+            + Neue Frist
+          </button>
+        </section>
+
+        <section class="deadline-stat-grid">
+
+          <article class="dashboard-panel next-deadline-card">
+            <span class="panel-eyebrow">Nächster Termin</span>
+            <div id="nextDeadlineCardContent">
+              <h2>Noch kein Termin</h2>
+              <p>Füge eine Frist hinzu oder ergänze eine Bewerbung.</p>
+            </div>
+          </article>
+
+          <article class="dashboard-stat-card">
+            <div class="stat-card-header">
+              <span class="stat-icon">◷</span>
+              <span class="stat-label">Anstehend</span>
+            </div>
+            <strong id="upcomingCount">0</strong>
+            <small>Offene Termine</small>
+          </article>
+
+          <article class="dashboard-stat-card">
+            <div class="stat-card-header">
+              <span class="stat-icon">!</span>
+              <span class="stat-label">Dringend</span>
+            </div>
+            <strong id="urgentCount">0</strong>
+            <small>Innerhalb von 7 Tagen</small>
+          </article>
+
+          <article class="dashboard-stat-card">
+            <div class="stat-card-header">
+              <span class="stat-icon">✓</span>
+              <span class="stat-label">Erledigt</span>
+            </div>
+            <strong id="completedCount">0</strong>
+            <small>Abgeschlossene Aufgaben</small>
+          </article>
+
+        </section>
+
+        <section class="dashboard-panel deadline-toolbar-panel">
+          <div class="deadline-toolbar">
+            <div class="deadline-filter-group">
+              <button type="button" class="deadline-filter active" data-filter="all">Alle</button>
+              <button type="button" class="deadline-filter" data-filter="upcoming">Anstehend</button>
+              <button type="button" class="deadline-filter" data-filter="urgent">Dringend</button>
+              <button type="button" class="deadline-filter" data-filter="completed">Erledigt</button>
+            </div>
+
+            <label class="deadline-month-filter">
+              <span>Monat</span>
+              <input type="month" id="deadlineMonthFilter">
+            </label>
+          </div>
+        </section>
+
+        <section class="deadline-main-grid">
+
+          <article class="dashboard-panel deadline-list-panel">
+            <div class="dashboard-panel-header">
+              <div>
+                <span class="panel-eyebrow">Chronologisch</span>
+                <h2>Alle Termine</h2>
+              </div>
+              <span id="deadlineResultCount" class="navigation-count">0</span>
+            </div>
+
+            <div id="deadlineTimeline" class="deadline-timeline"></div>
+          </article>
+
+          <aside class="dashboard-panel deadline-application-panel">
+            <div class="dashboard-panel-header">
+              <div>
+                <span class="panel-eyebrow">Bewerbungen</span>
+                <h2>Fristen pro Bewerbung</h2>
+              </div>
+            </div>
+
+            <div id="applicationDeadlineList" class="application-deadline-list"></div>
+          </aside>
+
+        </section>
+
+        <section class="dashboard-panel deadline-guidance-panel">
+          <div class="dashboard-panel-header">
+            <div>
+              <span class="panel-eyebrow">Planungshilfe</span>
+              <h2>Empfohlene Vorlaufzeiten</h2>
+            </div>
+          </div>
+
+          <div class="deadline-guidance-grid">
+            <article>
+              <span>6–8 Wochen</span>
+              <strong>VPD / uni-assist</strong>
+              <p>Ausländische Bildungsnachweise frühzeitig einreichen.</p>
+            </article>
+
+            <article>
+              <span>3–4 Wochen</span>
+              <strong>Beglaubigungen & Übersetzungen</strong>
+              <p>Termine und Bearbeitungszeit berücksichtigen.</p>
+            </article>
+
+            <article>
+              <span>2 Wochen</span>
+              <strong>Motivationsschreiben</strong>
+              <p>Entwurf, Korrektur und finale Version einplanen.</p>
+            </article>
+
+            <article>
+              <span>3 Tage</span>
+              <strong>Finale Portalprüfung</strong>
+              <p>Nicht bis zum letzten Tag mit dem Absenden warten.</p>
+            </article>
+          </div>
+        </section>
+
+        <p class="deadline-disclaimer">
+          Eingetragene Termine dienen der persönlichen Planung. Maßgeblich sind
+          ausschließlich die offiziellen Fristen der Universität.
+        </p>
+
+      </div>
+    </main>
+  </div>
+
+  <div class="deadline-modal" id="deadlineModal" aria-hidden="true">
+    <div class="deadline-modal-backdrop" data-close-deadline-modal></div>
+
+    <section
+      class="deadline-modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="deadlineModalTitle"
+    >
+      <header class="deadline-modal-header">
+        <div>
+          <span class="panel-eyebrow">Termin hinzufügen</span>
+          <h2 id="deadlineModalTitle">Neue Frist oder Aufgabe</h2>
+        </div>
+
+        <button
+          type="button"
+          class="deadline-modal-close"
+          data-close-deadline-modal
+          aria-label="Schließen"
+        >
+          ×
+        </button>
+      </header>
+
+      <form id="deadlineForm" class="deadline-form">
+        <label>
+          <span>Titel</span>
+          <input id="deadlineTitle" required placeholder="z. B. VPD beantragen">
+        </label>
+
+        <label>
+          <span>Datum</span>
+          <input id="deadlineDate" type="date" required>
+        </label>
+
+        <label>
+          <span>Kategorie</span>
+          <select id="deadlineCategory">
+            <option value="application">Bewerbungsfrist</option>
+            <option value="document">Dokument</option>
+            <option value="language">Sprachnachweis</option>
+            <option value="task">Allgemeine Aufgabe</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Zugehörige Bewerbung</span>
+          <select id="deadlineApplication">
+            <option value="">Keine Bewerbung</option>
+          </select>
+        </label>
+
+        <label class="deadline-form-full">
+          <span>Notiz</span>
+          <textarea id="deadlineNote" placeholder="Zusätzliche Informationen"></textarea>
+        </label>
+
+        <footer class="deadline-modal-actions deadline-form-full">
+          <button type="button" class="button button-ghost" data-close-deadline-modal>
+            Abbrechen
+          </button>
+
+          <button type="submit" class="button button-primary">
+            Termin speichern
+          </button>
+        </footer>
+      </form>
+    </section>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/rules.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/live-dashboard.js"></script>
+</body>
+</html>

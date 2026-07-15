@@ -1,0 +1,662 @@
+/* StudienPilot v0.9.9 — Public University Hub */
+
+:root {
+  --public-bg: #090c2f;
+  --public-bg-soft: #11113e;
+  --public-panel: rgba(255,255,255,.035);
+  --public-border: rgba(255,255,255,.085);
+  --public-text: #f7f6ff;
+  --public-muted: rgba(255,255,255,.52);
+  --public-purple: #a58cff;
+}
+
+.public-university-page {
+  min-height: 100vh;
+  color: var(--public-text);
+  background:
+    radial-gradient(circle at 82% 0%, rgba(115,88,229,.13), transparent 28rem),
+    linear-gradient(180deg, #0a0c30, #0c0f35);
+}
+
+.public-header {
+  min-height: 88px;
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+  background: rgba(8,10,36,.86);
+  backdrop-filter: blur(18px);
+}
+
+.public-navigation {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.public-navigation a {
+  color: rgba(255,255,255,.5);
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.public-navigation a.active,
+.public-navigation a:hover {
+  color: #fff;
+}
+
+.public-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.public-main {
+  width: min(1440px, calc(100% - 76px));
+  margin: 0 auto;
+  padding: 72px 0 54px;
+}
+
+.public-university-list-hero {
+  min-height: 280px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 50px;
+}
+
+.public-eyebrow {
+  display: inline-block;
+  margin-bottom: 11px;
+  color: var(--public-purple);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.public-university-list-hero h1,
+.public-profile-hero h1,
+.public-bottom-cta h2,
+.public-profile-cta h2 {
+  font-family: "Iowan Old Style", Baskerville, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -.045em;
+}
+
+.public-university-list-hero h1 {
+  max-width: 900px;
+  font-size: clamp(48px, 6vw, 84px);
+  line-height: .98;
+}
+
+.public-university-list-hero h1 span {
+  color: var(--public-purple);
+}
+
+.public-university-list-hero p {
+  max-width: 690px;
+  margin-top: 19px;
+  color: var(--public-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.public-list-stat {
+  min-width: 190px;
+  padding: 23px;
+  border: 1px solid var(--public-border);
+  border-radius: 18px;
+  background: var(--public-panel);
+}
+
+.public-list-stat strong {
+  display: block;
+  font-size: 45px;
+}
+
+.public-list-stat span {
+  color: var(--public-muted);
+  font-size: 9px;
+}
+
+.public-info-note {
+  margin: 26px 0;
+  padding: 14px 17px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid rgba(128,100,239,.18);
+  border-radius: 13px;
+  background: rgba(128,100,239,.07);
+}
+
+.public-info-note > span,
+.public-verification-warning > span {
+  width: 27px;
+  height: 27px;
+  flex: 0 0 27px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: #d9d1ff;
+  background: rgba(128,100,239,.15);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.public-info-note p,
+.public-verification-warning p {
+  margin: 0;
+  color: var(--public-muted);
+  font-size: 9px;
+  line-height: 1.55;
+}
+
+.public-university-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 18px;
+}
+
+.public-university-card {
+  position: relative;
+  min-height: 390px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  border: 1px solid var(--public-border);
+  border-radius: 18px;
+  background: #11143b;
+  box-shadow: 0 20px 50px rgba(0,0,0,.15);
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.public-university-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(153,126,255,.35);
+}
+
+.public-university-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.public-university-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(5,7,28,.98), rgba(5,7,28,.68) 46%, rgba(5,7,28,.04) 82%);
+}
+
+.public-university-card-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 20px;
+}
+
+.public-card-city {
+  color: #cfc4ff;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.public-university-card h2 {
+  margin-top: 8px;
+  color: #fff;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.public-university-card p {
+  margin-top: 8px;
+  color: rgba(255,255,255,.5);
+  font-size: 9px;
+  line-height: 1.55;
+}
+
+.public-card-meta {
+  margin-top: 15px;
+  padding-top: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid rgba(255,255,255,.1);
+  color: rgba(255,255,255,.43);
+  font-size: 8px;
+}
+
+.public-card-meta strong {
+  color: #fff;
+}
+
+.public-bottom-cta,
+.public-profile-cta {
+  margin-top: 28px;
+  padding: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+  border: 1px solid rgba(128,100,239,.18);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 88% 0%, rgba(128,100,239,.17), transparent 26rem),
+    rgba(255,255,255,.025);
+}
+
+.public-bottom-cta h2,
+.public-profile-cta h2 {
+  font-size: clamp(30px, 3.5vw, 48px);
+}
+
+.public-bottom-cta p,
+.public-profile-cta p {
+  max-width: 650px;
+  margin-top: 10px;
+  color: var(--public-muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.public-footer {
+  min-height: 74px;
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  color: rgba(255,255,255,.28);
+  border-top: 1px solid rgba(255,255,255,.065);
+  background: #070923;
+  font-size: 8px;
+}
+
+/* Profile */
+
+.public-profile-main {
+  padding-top: 34px;
+}
+
+.public-back-link {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: #b9aaff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.public-profile-hero {
+  min-height: 430px;
+  padding: 37px;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  border: 1px solid var(--public-border);
+  border-radius: 22px;
+  background: #11143b;
+}
+
+.public-profile-hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.public-profile-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(5,7,28,.97), rgba(5,7,28,.38));
+}
+
+.public-profile-hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 850px;
+}
+
+.public-profile-city {
+  display: inline-flex;
+  padding: 7px 10px;
+  color: #d5ccff;
+  border-radius: 999px;
+  background: rgba(128,100,239,.18);
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.public-profile-hero h1 {
+  margin-top: 14px;
+  font-size: clamp(44px, 5vw, 72px);
+  line-height: 1;
+}
+
+.public-profile-hero p {
+  max-width: 730px;
+  margin-top: 15px;
+  color: rgba(255,255,255,.57);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.public-profile-stat-grid {
+  margin: 18px 0;
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 13px;
+}
+
+.public-profile-stat-grid article {
+  padding: 18px;
+  border: 1px solid var(--public-border);
+  border-radius: 14px;
+  background: var(--public-panel);
+}
+
+.public-profile-stat-grid span,
+.public-profile-stat-grid small {
+  color: rgba(255,255,255,.4);
+  font-size: 7px;
+}
+
+.public-profile-stat-grid strong {
+  display: block;
+  margin: 10px 0 5px;
+  color: #fff;
+  font-size: 19px;
+}
+
+.public-profile-grid {
+  margin-bottom: 18px;
+  display: grid;
+  grid-template-columns: minmax(0,1.45fr) minmax(320px,.65fr);
+  gap: 18px;
+}
+
+.public-content-card {
+  padding: 25px;
+  border: 1px solid var(--public-border);
+  border-radius: 18px;
+  background: var(--public-panel);
+}
+
+.public-content-card h2 {
+  color: #fff;
+  font-size: 21px;
+}
+
+.public-about-card > p {
+  margin-top: 13px;
+  color: var(--public-muted);
+  font-size: 10px;
+  line-height: 1.75;
+}
+
+.public-subject-grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 9px;
+}
+
+.public-subject-item,
+.public-fact-item,
+.public-application-fact,
+.public-program-card {
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 11px;
+  background: rgba(255,255,255,.022);
+}
+
+.public-subject-item {
+  padding: 12px;
+}
+
+.public-subject-item span,
+.public-fact-item span,
+.public-application-fact span,
+.public-program-requirement span {
+  color: rgba(255,255,255,.38);
+  font-size: 7px;
+}
+
+.public-subject-item strong,
+.public-fact-item strong,
+.public-application-fact strong,
+.public-program-requirement strong {
+  display: block;
+  margin-top: 5px;
+  color: #fff;
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+.public-fact-list {
+  margin-top: 15px;
+  display: grid;
+  gap: 8px;
+}
+
+.public-fact-item {
+  padding: 12px;
+}
+
+.public-section-heading {
+  margin-bottom: 18px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.public-application-fact-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 9px;
+}
+
+.public-application-fact {
+  padding: 13px;
+}
+
+.public-verification-warning {
+  margin-top: 14px;
+  padding: 13px;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  border: 1px solid rgba(229,169,88,.16);
+  border-radius: 11px;
+  background: rgba(229,169,88,.055);
+}
+
+.public-count-badge {
+  padding: 7px 10px;
+  color: #cfc4ff;
+  border-radius: 999px;
+  background: rgba(128,100,239,.13);
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.public-category-nav {
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.public-category-button {
+  min-height: 34px;
+  padding: 0 12px;
+  color: rgba(255,255,255,.5);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 9px;
+  background: rgba(255,255,255,.02);
+  cursor: pointer;
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.public-category-button.active {
+  color: #d8d0ff;
+  border-color: rgba(128,100,239,.25);
+  background: rgba(128,100,239,.14);
+}
+
+.public-program-list {
+  display: grid;
+  gap: 11px;
+}
+
+.public-program-card {
+  padding: 16px;
+}
+
+.public-program-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.public-program-header h3 {
+  color: #fff;
+  font-size: 13px;
+}
+
+.public-program-header p {
+  margin-top: 5px;
+  color: rgba(255,255,255,.43);
+  font-size: 8px;
+}
+
+.public-program-route {
+  flex-shrink: 0;
+  padding: 6px 9px;
+  color: #cfc4ff;
+  border-radius: 999px;
+  background: rgba(128,100,239,.12);
+  font-size: 7px;
+  font-weight: 700;
+}
+
+.public-program-requirements {
+  margin-top: 13px;
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 8px;
+}
+
+.public-program-requirement {
+  padding: 9px;
+  border-radius: 9px;
+  background: rgba(255,255,255,.027);
+}
+
+.public-profile-cta-actions {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.public-empty-state {
+  padding: 35px;
+  color: rgba(255,255,255,.48);
+  text-align: center;
+  border: 1px dashed rgba(255,255,255,.1);
+  border-radius: 13px;
+  font-size: 10px;
+}
+
+@media (max-width: 1100px) {
+  .public-university-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .public-profile-stat-grid,
+  .public-application-fact-grid,
+  .public-program-requirements {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .public-header {
+    padding: 18px 22px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .public-navigation {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .public-main {
+    width: min(100% - 34px, 1440px);
+    padding-top: 45px;
+  }
+
+  .public-university-list-hero,
+  .public-bottom-cta,
+  .public-profile-cta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .public-profile-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .public-university-grid,
+  .public-profile-stat-grid,
+  .public-subject-grid,
+  .public-application-fact-grid,
+  .public-program-requirements {
+    grid-template-columns: 1fr;
+  }
+
+  .public-university-card {
+    min-height: 430px;
+  }
+
+  .public-profile-hero {
+    min-height: 500px;
+    padding: 24px;
+  }
+
+  .public-program-header,
+  .public-profile-cta-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .public-profile-cta-actions,
+  .public-profile-cta-actions .button {
+    width: 100%;
+  }
+
+  .public-footer {
+    padding: 22px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

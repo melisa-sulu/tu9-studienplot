@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bachelorstudiengang und Bewerbungsvoraussetzungen im Überblick.">
+  <title>Studiengang | StudienPilot</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/public-universities-v0.9.9.css">
+  <link rel="stylesheet" href="css/program.css">
+</head>
+<body class="public-university-page">
+  <header class="public-header">
+    <a href="index.html" class="brand">
+      <span class="brand-icon"><span>■</span></span>
+      <span class="brand-text"><strong>StudienPilot</strong><small>TU9 Bewerbungsplaner</small></span>
+    </a>
+    <nav class="public-navigation">
+      <a href="index.html">Startseite</a>
+      <a href="universities.html">TU9 Universitäten</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="public-header-actions">
+      <a href="onboarding.html" class="button button-ghost">Profil erstellen</a>
+      <a href="dashboard.html" class="button button-small">Dashboard</a>
+    </div>
+  </header>
+
+  <main id="programPage" class="public-main program-public-main">
+    <a id="programBackLink" href="universities.html" class="public-back-link">← Zur Universität</a>
+
+    <section id="programHero" class="program-hero"></section>
+
+    <section class="program-summary-grid">
+      <article><span>Abschluss</span><strong id="programDegree">–</strong><small>Bachelorprogramm</small></article>
+      <article><span>Sprache</span><strong id="programLanguage">–</strong><small>Unterrichtssprache</small></article>
+      <article><span>Studienbeginn</span><strong id="programStart">–</strong><small>Semester</small></article>
+      <article><span>Zulassung</span><strong id="programAdmission">–</strong><small>programmspezifisch</small></article>
+    </section>
+
+    <section class="program-detail-grid">
+      <article class="public-content-card">
+        <span class="public-eyebrow">Studiengang im Überblick</span>
+        <h2>Profil & akademische Einordnung</h2>
+        <p id="programDescription" class="program-description"></p>
+        <div id="programCoreFacts" class="program-facts-grid"></div>
+      </article>
+
+      <aside class="public-content-card">
+        <span class="public-eyebrow">Bewerbung</span>
+        <h2>Wichtige Voraussetzungen</h2>
+        <div id="programApplicationFacts" class="public-fact-list"></div>
+      </aside>
+    </section>
+
+    <section class="public-content-card program-verification-card">
+      <div class="public-section-heading">
+        <div><span class="public-eyebrow">Datenstatus</span><h2>Was ist bestätigt?</h2></div>
+        <span id="programVerificationBadge" class="public-count-badge">pending</span>
+      </div>
+      <div class="public-verification-warning">
+        <span>!</span>
+        <p>NC-Grenzen, Kontingente, Fristen und konkrete Sprachnachweise können sich ändern. Nicht verifizierte Angaben müssen auf der offiziellen Programmseite geprüft werden.</p>
+      </div>
+    </section>
+
+    <section class="public-profile-cta">
+      <div>
+        <span class="public-eyebrow">Bewerbung planen</span>
+        <h2>Diesen Studiengang vormerken</h2>
+        <p>Erstelle zuerst dein Bewerbungsprofil. Danach öffnet StudienPilot das Dashboard mit dieser Universität und diesem Studiengang.</p>
+      </div>
+      <div class="public-profile-cta-actions">
+        <a id="programOnboardingLink" href="onboarding.html" class="button button-primary">Bewerbungsprofil erstellen →</a>
+        <a id="programDashboardLink" href="dashboard.html" class="button button-ghost">Im Dashboard hinzufügen</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="public-footer">
+    <span>StudienPilot · unabhängiges Portfolioprojekt</span>
+    <span>Offizielle Programmangaben bleiben maßgeblich</span>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/program.js"></script>
+</body>
+</html>

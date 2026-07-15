@@ -1,0 +1,300 @@
+/* StudienPilot v1.0.3 — Brand, glass and hierarchy polish */
+
+.brand-logo,
+.dashboard-logo {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 18px rgba(87, 61, 211, .24));
+}
+
+.compare-brand-logo {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.brand,
+.dashboard-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+/* More refined glass hierarchy */
+.dashboard-panel,
+.dashboard-stat-card,
+.public-content-card,
+.profile-form-panel,
+.deadline-modal-dialog,
+.application-modal-dialog {
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
+  border-color: rgba(255,255,255,.095);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.025),
+    0 18px 46px rgba(2,4,22,.14);
+  backdrop-filter: blur(16px);
+}
+
+.dashboard-stat-card:nth-child(2n) .stat-icon {
+  color: #9fd9ff;
+  background: rgba(67,155,218,.11);
+}
+
+.dashboard-stat-card:nth-child(3n) .stat-icon {
+  color: #ffd29a;
+  background: rgba(229,169,88,.11);
+}
+
+.dashboard-stat-card:nth-child(4n) .stat-icon {
+  color: #a8e6c4;
+  background: rgba(69,183,131,.11);
+}
+
+.button-primary {
+  box-shadow: 0 11px 25px rgba(91,65,205,.25);
+}
+
+.dashboard-nav-item.active {
+  box-shadow:
+    inset 3px 0 0 #9c83ff,
+    0 8px 24px rgba(73,52,170,.08);
+}
+
+/* Documents explanation and application-specific requirements */
+.document-how-it-works {
+  margin-bottom: 18px;
+}
+
+.document-workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 11px;
+}
+
+.document-workflow-grid article {
+  padding: 15px;
+  display: grid;
+  grid-template-columns: 32px minmax(0,1fr);
+  gap: 11px;
+  border: 1px solid rgba(255,255,255,.075);
+  border-radius: 12px;
+  background: rgba(255,255,255,.022);
+}
+
+.document-workflow-grid article > span {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  color: #ded7ff;
+  border-radius: 9px;
+  background: rgba(128,100,239,.15);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.document-workflow-grid strong {
+  color: #fff;
+  font-size: 10px;
+}
+
+.document-workflow-grid p {
+  margin-top: 5px;
+  color: rgba(255,255,255,.48);
+  font-size: 8px;
+  line-height: 1.55;
+}
+
+.document-workflow-actions {
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+}
+
+.documents-application-header {
+  align-items: flex-end;
+}
+
+.document-application-focus {
+  min-width: 270px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.document-application-focus > span {
+  color: rgba(255,255,255,.45);
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.document-application-focus select {
+  min-height: 39px;
+  padding: 0 11px;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 9px;
+  background: #151841;
+  font-size: 9px;
+}
+
+.application-document-list {
+  grid-template-columns: 1fr;
+}
+
+.application-document-card-expanded {
+  padding: 18px;
+}
+
+.application-document-university {
+  display: block;
+  margin-bottom: 5px;
+  color: #a894ff;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.application-document-score-block {
+  text-align: right;
+}
+
+.application-document-score-block small {
+  display: block;
+  margin-top: 3px;
+  color: rgba(255,255,255,.4);
+  font-size: 7px;
+}
+
+.application-required-document-list {
+  display: grid;
+  gap: 7px;
+}
+
+.application-required-document-row {
+  padding: 11px;
+  display: grid;
+  grid-template-columns: 31px minmax(0,1fr) auto;
+  gap: 10px;
+  align-items: center;
+  border: 1px solid rgba(255,255,255,.065);
+  border-radius: 10px;
+  background: rgba(255,255,255,.018);
+}
+
+.required-document-icon {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  color: #d7ceff;
+  border-radius: 8px;
+  background: rgba(128,100,239,.12);
+  font-size: 10px;
+}
+
+.application-required-document-row strong {
+  display: block;
+  color: #fff;
+  font-size: 9px;
+}
+
+.application-required-document-row small {
+  display: block;
+  margin-top: 4px;
+  color: rgba(255,255,255,.42);
+  font-size: 7px;
+  line-height: 1.45;
+}
+
+.required-document-status {
+  padding: 5px 7px;
+  border-radius: 999px;
+  color: rgba(255,255,255,.58);
+  background: rgba(255,255,255,.045);
+  font-size: 7px;
+  font-weight: 700;
+}
+
+.required-document-status.verified,
+.required-document-status.uploaded {
+  color: #bcebd1;
+  background: rgba(69,183,131,.12);
+}
+
+.required-document-status.requested,
+.required-document-status.received {
+  color: #ffd2a1;
+  background: rgba(229,169,88,.12);
+}
+
+.required-document-status.missing {
+  color: #ffb1ba;
+  background: rgba(224,107,120,.12);
+}
+
+.application-document-footer {
+  margin-top: 12px;
+  padding-top: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-top: 1px solid rgba(255,255,255,.07);
+  color: rgba(255,255,255,.35);
+  font-size: 7px;
+}
+
+.application-document-footer a {
+  color: #bfaeff;
+  font-weight: 700;
+}
+
+.document-no-application-state {
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 48px minmax(0,1fr);
+  gap: 15px;
+  border: 1px dashed rgba(128,100,239,.24);
+  border-radius: 13px;
+  background: rgba(128,100,239,.045);
+}
+
+.document-no-application-state > span {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  color: #d7ceff;
+  border-radius: 12px;
+  background: rgba(128,100,239,.15);
+}
+
+.document-no-application-state strong {
+  color: #fff;
+  font-size: 11px;
+}
+
+.document-no-application-state p {
+  max-width: 720px;
+  margin: 6px 0 13px;
+  color: rgba(255,255,255,.48);
+  font-size: 9px;
+  line-height: 1.55;
+}
+
+@media (max-width: 760px) {
+  .brand-logo,
+  .dashboard-logo { width: 43px; height: 43px; flex-basis: 43px; }
+  .document-workflow-grid { grid-template-columns: 1fr; }
+  .documents-application-header { align-items: stretch; flex-direction: column; }
+  .document-application-focus { width: 100%; min-width: 0; }
+  .application-required-document-row { grid-template-columns: 31px minmax(0,1fr); }
+  .required-document-status { grid-column: 2; justify-self: start; }
+  .application-document-footer { align-items: flex-start; flex-direction: column; }
+}

@@ -1,0 +1,59 @@
+/* StudienPilot v1.0.2 — unified scale + live deadline center */
+:root { --sp-sidebar-width: 272px; --sp-content-max: 1480px; --sp-base-size: 15px; }
+html { font-size: var(--sp-base-size); }
+.dashboard-layout, .compare-layout { grid-template-columns: var(--sp-sidebar-width) minmax(0, 1fr) !important; }
+.dashboard-sidebar, .compare-sidebar { width: auto !important; padding: 28px 22px !important; }
+.dashboard-content, .compare-content, .deadline-center-content { width: min(100%, var(--sp-content-max)) !important; padding: 38px 40px !important; }
+.dashboard-topbar, .compare-topbar { min-height: 78px !important; padding-inline: 40px !important; }
+.compare-navigation a, .dashboard-nav-item { min-height: 48px !important; font-size: 13px !important; }
+.compare-brand strong, .dashboard-brand strong { font-size: 19px !important; }
+.compare-brand small, .dashboard-brand small { font-size: 11px !important; }
+.compare-heading h1, .dashboard-welcome h1 { font-size: clamp(38px, 3vw, 52px) !important; }
+.compare-heading p, .dashboard-welcome p { font-size: 14px !important; line-height: 1.7 !important; }
+.compare-eyebrow, .dashboard-eyebrow, .panel-eyebrow { font-size: 10px !important; }
+.compare-picker-panel, .compare-selected-section, .dashboard-panel { font-size: 13px; }
+.deadline-stat-grid .dashboard-stat-card small, .deadline-center-content p, .deadline-item-copy p { font-size: 11px !important; }
+.deadline-item-copy strong { font-size: 13px !important; }
+.deadline-item-tag, .deadline-action-button { font-size: 9px !important; }
+.deadline-filter { font-size: 11px !important; }
+
+.returning-user .dashboard-welcome h1 span { color: #a894ff; }
+#nextDeadlineDays[data-state="critical"], [data-live-deadline][data-state="critical"] { color: #ff8d99 !important; }
+#nextDeadlineDays[data-state="urgent"], [data-live-deadline][data-state="urgent"] { color: #ffd27a !important; }
+#nextDeadlineDays[data-state="expired"], [data-live-deadline][data-state="expired"] { color: #ff7b88 !important; }
+
+.dashboard-top-actions { position: relative; }
+.notification-drawer {
+  position: fixed; top: 88px; right: 28px; z-index: 1000;
+  width: min(430px, calc(100vw - 32px)); max-height: calc(100vh - 112px); overflow: auto;
+  padding: 18px; color: #fff; border: 1px solid rgba(255,255,255,.11); border-radius: 18px;
+  background: rgba(10,13,45,.98); box-shadow: 0 28px 80px rgba(0,0,0,.45); backdrop-filter: blur(22px);
+}
+.notification-drawer[hidden] { display: none; }
+.notification-drawer header { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:14px; }
+.notification-drawer header span { color:#9e89ff; font-size:10px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+.notification-drawer h2 { margin:4px 0 0; font-size:22px; }
+.notification-drawer header button { width:34px; height:34px; color:#fff; border:1px solid rgba(255,255,255,.09); border-radius:10px; background:rgba(255,255,255,.04); cursor:pointer; }
+.notification-live-clock { padding:13px 14px; margin-bottom:12px; border:1px solid rgba(130,104,238,.18); border-radius:13px; background:rgba(126,98,236,.09); }
+.notification-live-clock span, .notification-live-clock small { display:block; color:rgba(255,255,255,.48); font-size:10px; }
+.notification-live-clock strong { display:block; margin:5px 0; font-size:15px; }
+.notification-items { display:grid; gap:9px; }
+.notification-item { display:grid; grid-template-columns:10px minmax(0,1fr); gap:11px; padding:13px; border:1px solid rgba(255,255,255,.075); border-radius:13px; background:rgba(255,255,255,.025); }
+.notification-status { width:8px; height:8px; margin-top:5px; border-radius:50%; background:#8c78ed; box-shadow:0 0 0 5px rgba(140,120,237,.10); }
+.notification-item.critical .notification-status, .notification-item.expired .notification-status { background:#ff7483; box-shadow:0 0 0 5px rgba(255,116,131,.10); }
+.notification-item.urgent .notification-status { background:#ffc96b; box-shadow:0 0 0 5px rgba(255,201,107,.10); }
+.notification-item.review .notification-status { background:#82b7ff; box-shadow:0 0 0 5px rgba(130,183,255,.10); }
+.notification-item strong { font-size:12px; line-height:1.4; }
+.notification-item p { margin:5px 0; color:rgba(255,255,255,.66); font-size:11px; }
+.notification-item small { display:block; color:rgba(255,255,255,.38); font-size:9px; }
+.notification-item a { display:inline-block; margin-top:7px; color:#b9aaff; font-size:10px; text-decoration:none; }
+.notification-empty { padding:25px 14px; text-align:center; color:rgba(255,255,255,.55); }
+.notification-empty p { font-size:11px; }
+
+@media (max-width: 900px) {
+  :root { --sp-sidebar-width: 1fr; }
+  .dashboard-content, .compare-content, .deadline-center-content { padding: 26px 20px !important; }
+  .notification-drawer { top:76px; right:16px; }
+}
+.live-deadline-detail, .live-deadline-inline, .application-deadline-card [data-live-deadline] { display:block; margin-top:4px; font-size:9px; color:#b9aaff; }
+.deadline-item-tag[data-live-deadline] { white-space:nowrap; }
